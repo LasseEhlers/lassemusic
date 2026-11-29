@@ -31,7 +31,7 @@ audio{width:100%;filter:invert(1) hue-rotate(180deg) saturate(.6);border-radius:
 <header><a class="brand" href="/"><img class="logo" src="/img/logo.png" alt="Lasse Music" width="34" height="34"><div class="wm"><span>LASSE</span><b>MUSIC</b></div></a></header>
 <main>
 <h1>Demos</h1>
-<p class="lead">Demos - not finished versions.</p>
+<p class="lead">Demos - not finished versions. Press play once and they keep playing, one after another, on repeat.</p>
 
 <h2 class="sect">Stadig ingen jul for Lasse · 9 versions</h2>
 <article class="demo">
@@ -80,5 +80,22 @@ audio{width:100%;filter:invert(1) hue-rotate(180deg) saturate(.6);border-radius:
   <audio controls preload="none" src="stadig-C2.mp3"></audio>
 </article>
 </main>
+<script>
+// Continuous play: when a demo ends the next starts, after the last it goes back to the first.
+const players=[...document.querySelectorAll("audio")];
+players.forEach((a,i)=>{
+  a.addEventListener("play",()=>{players.forEach(o=>{if(o!==a)o.pause()});setSession(i)});
+  a.addEventListener("ended",()=>playAt((i+1)%players.length));
+});
+function playAt(i){const a=players[i];a.currentTime=0;a.play().catch(()=>{})}
+function setSession(i){
+  if(!("mediaSession" in navigator))return;
+  const t=players[i].closest(".demo").querySelector("h2").textContent;
+  navigator.mediaSession.metadata=new MediaMetadata({title:"Stadig ingen jul for Lasse · "+t,artist:"Lasse Ehlers",album:"Demos",
+    artwork:[{src:new URL("/img/logo.png",location.href).href,sizes:"512x512",type:"image/png"}]});
+  navigator.mediaSession.setActionHandler("nexttrack",()=>{players[i].pause();playAt((i+1)%players.length)});
+  navigator.mediaSession.setActionHandler("previoustrack",()=>{players[i].pause();playAt((i-1+players.length)%players.length)});
+}
+</script>
 </body>
 </html>
