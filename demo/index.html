@@ -23,6 +23,7 @@ h1{font-size:1.6rem;margin:0 0 .3rem;font-weight:800}
 .demo h2{margin:0 0 .15rem;font-size:1.15rem;font-weight:800}
 .demo .meta{color:var(--dim);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.8rem}
 .demo .cover{display:block;width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:4px;border:1px solid var(--line);margin:0 0 .9rem}
+.covers{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0 0 .9rem}.covers figure{margin:0}.covers img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;border:1px solid var(--line)}.covers figcaption{color:var(--dim);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;margin-top:.25rem}
 audio{width:100%;filter:invert(1) hue-rotate(180deg) saturate(.6);border-radius:4px}
 .sect{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin:1.6rem 0 .8rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}
 </style>
@@ -36,13 +37,13 @@ audio{width:100%;filter:invert(1) hue-rotate(180deg) saturate(.6);border-radius:
 
 <h2 class="sect">★ Favoritter · kandidater til den endelige version</h2>
 <article class="demo">
-  <img class="cover" src="stadig-cover.jpg?v=2" alt="Stadig ingen jul for Lasse cover">
+  <div class="covers"><figure><img src="stadig-cover.jpg?v=2" alt="site cover"><figcaption>lassemusic.com</figcaption></figure><figure><img src="stadig-cover-post.jpg?v=1" alt="post image"><figcaption>post image</figcaption></figure></div>
   <h2>H1 · dramatisk</h2>
   <div class="meta">favourite · classic version, big dynamics, deep orchestral drums, tam-tam and timpani</div>
   <audio controls preload="none" src="stadig-H1-dramatisk-5m33.mp3"></audio>
 </article>
 <article class="demo">
-  <img class="cover" src="stadig-rpb-cover.jpg?v=1" alt="Stadig ingen jul for Lasse, Rock-Punk-Bossa Version cover">
+  <div class="covers"><figure><img src="stadig-rpb-cover.jpg?v=1" alt="site cover"><figcaption>lassemusic.com</figcaption></figure><figure><img src="stadig-rpb-cover-post.jpg?v=1" alt="post image"><figcaption>post image</figcaption></figure></div>
   <h2>G1 · rock-punk-bossa</h2>
   <div class="meta">favourite · experimental mix, rock-punk choruses, bossa verses</div>
   <audio controls preload="none" src="stadig-G1-bossa-punk.mp3"></audio>
