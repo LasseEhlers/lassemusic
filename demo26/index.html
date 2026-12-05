@@ -67,67 +67,6 @@ audio{width:100%;filter:invert(1) hue-rotate(180deg) saturate(.6);border-radius:
   <audio controls preload="none" src="stadig-G1-bossa-punk.mp3"></audio>
   <div class="meta"><a href="post/#post2" style="color:var(--gold)">Akkorder &amp; tekst →</a></div>
 </article>
-<h2 class="sect">Andre versioner · Stadig ingen jul for Lasse</h2>
-<article class="demo">
-  <h2>A1</h2>
-  <div class="meta">A · dark and dramatic (timpani)</div>
-  <audio controls preload="none" src="stadig-A1.mp3"></audio>
-</article>
-<article class="demo">
-  <h2>A2</h2>
-  <div class="meta">A · dark and dramatic (timpani)</div>
-  <audio controls preload="none" src="stadig-A2.mp3"></audio>
-</article>
-<article class="demo">
-  <h2>B1</h2>
-  <div class="meta">B · piano ballad, stripped</div>
-  <audio controls preload="none" src="stadig-B1.mp3"></audio>
-</article>
-<article class="demo">
-  <h2>B2</h2>
-  <div class="meta">B · piano ballad, stripped</div>
-  <audio controls preload="none" src="stadig-B2.mp3"></audio>
-</article>
-<article class="demo">
-  <h2>C1</h2>
-  <div class="meta">C · Nordic folk-rock, warm</div>
-  <audio controls preload="none" src="stadig-C1.mp3"></audio>
-</article>
-<article class="demo">
-  <h2>C2</h2>
-  <div class="meta">C · Nordic folk-rock, warm</div>
-  <audio controls preload="none" src="stadig-C2.mp3"></audio>
-</article>
-<article class="demo">
-  <h2>D1</h2>
-  <div class="meta">D · 90s pop rock, live band</div>
-  <audio controls preload="none" src="stadig-D1.mp3"></audio>
-</article>
-<article class="demo">
-  <h2>D2</h2>
-  <div class="meta">D · 90s pop rock, live band</div>
-  <audio controls preload="none" src="stadig-D2.mp3"></audio>
-</article>
-<article class="demo">
-  <h2>E1 · close to final</h2>
-  <div class="meta">E · close to final, conventional ballad</div>
-  <audio controls preload="none" src="stadig-E1-close-to-final.mp3"></audio>
-</article>
-<article class="demo">
-  <h2>F1 · pop-punk</h2>
-  <div class="meta">F · pop-punk</div>
-  <audio controls preload="none" src="stadig-F1-pop-punk.mp3"></audio>
-</article>
-<article class="demo">
-  <h2>F2 · pop-punk</h2>
-  <div class="meta">F · pop-punk</div>
-  <audio controls preload="none" src="stadig-F2-pop-punk.mp3"></audio>
-</article>
-<article class="demo">
-  <h2>H2 · dramatisk</h2>
-  <div class="meta">favourite · classic version, big dynamics, deep orchestral drums, tam-tam and timpani</div>
-  <audio controls preload="none" src="stadig-H2-dramatisk-5m22.mp3"></audio>
-</article>
 </main>
 <script>
 // Continuous play: when a demo ends the next starts, after the last it goes back to the first.
@@ -140,7 +79,7 @@ function playAt(i){const a=players[i];a.currentTime=0;a.play().catch(()=>{})}
 function setSession(i){
   if(!("mediaSession" in navigator))return;
   const t=players[i].closest(".demo").querySelector("h2").textContent;
-  navigator.mediaSession.metadata=new MediaMetadata({title:"Stadig ingen jul for Lasse · "+t,artist:"Lasse Ehlers",album:"Demos",
+  navigator.mediaSession.metadata=new MediaMetadata({title:t,artist:"Lasse Ehlers",album:"Demos",
     artwork:[{src:new URL("/img/logo.png",location.href).href,sizes:"512x512",type:"image/png"}]});
   navigator.mediaSession.setActionHandler("nexttrack",()=>{players[i].pause();playAt((i+1)%players.length)});
   navigator.mediaSession.setActionHandler("previoustrack",()=>{players[i].pause();playAt((i-1+players.length)%players.length)});
