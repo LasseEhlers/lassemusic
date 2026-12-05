@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Stemmeomfang · Lasse Music</title>
+<link rel="icon" href="/img/favicon.png">
+<style>
+:root{--bg:#0b0d12;--card:#141821;--fg:#f3ead8;--mut:#9aa3ad;--gold:#e0a830;--line:#2a2f3a;--ok:#5c5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 16px 60px}a{color:var(--gold)}
+h1{font-size:1.5rem;margin:.2rem 0}.lead{color:var(--mut);font-size:.95rem;margin:0 0 14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 16px}
+.box h2{font-size:1.1rem;margin:0 0 6px}.box p{margin:0 0 10px;font-size:.95rem}
+.btn{background:#1d2330;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:1rem;cursor:pointer}
+.btn.on{background:var(--gold);color:#111}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+#now{font:800 3rem system-ui;text-align:center}#hz{text-align:center;color:var(--mut);font-size:.85rem;min-height:1.3em}
+.res{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin:10px 0}
+.res div{background:#0f131a;border-radius:10px;padding:8px 4px}.res b{display:block;font-size:1.6rem}.res small{color:var(--mut)}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.keys button{background:#1d2330;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 0;font:600 .9rem system-ui;cursor:pointer}
+.keys button.s{background:#0f131a;color:var(--mut)}.keys button.in{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.keys button.fal{border-color:#79f}
+#scaleRoot{font:800 1.6rem system-ui;min-width:3.5em;text-align:center}
+textarea{width:100%;background:#0f131a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;font:15px system-ui}
+</style></head><body><main>
+<p><a href="../ove/">← Øv</a></p>
+<h1>Find dit stemmeomfang</h1>
+<p class="lead">Mål din dybeste og højeste tone. Fuld stemme og falset måles hver for sig. Find et stille sted og sluk for musik.</p>
+
+<section class="box"><h2>1 · Mål med mikrofonen</h2>
+<p>Vælg <b>Fuld stemme</b>. Syng en behagelig tone på "aah", glid så langsomt ned så dybt du kan, og bagefter langsomt op så højt du kan <b>uden</b> at knække over i falset. Hold hver tone et øjeblik – kun toner du holder ca. ½ sekund tæller. Gør det 2–3 gange. Vælg derefter <b>Falset</b> og mål hvor højt du kan nå med den.</p>
+<div class="mode"><button class="btn on" id="mFull">Fuld stemme</button><button class="btn" id="mFal">Falset</button></div>
+<div class="row"><button class="btn" id="mic">🎤 Start mikrofon</button><button class="btn" id="reset">Nulstil</button></div>
+<div id="now">–</div><div id="hz">tryk start og syng</div>
+<div class="res"><div><small>Dybeste</small><b id="lo">–</b></div><div><small>Højeste fuld</small><b id="hi">–</b></div><div><small>Højeste falset</small><b id="fh">–</b></div></div>
+<p id="span" style="text-align:center;color:var(--mut)"></p>
+</section>
+
+<section class="box"><h2>2 · Tjek med skala-øvelse</h2>
+<p>Spiller 1-2-3-4-5-4-3-2-1. Syng med. Tryk <b>Op ½</b> og gentag, indtil det bliver anstrengt. Den sidste der føltes <i>let og fri</i> er din komfortable top – vigtigere end den absolut højeste.</p>
+<div class="row"><button class="btn" id="dn">Ned ½</button><span id="scaleRoot">C3</span><button class="btn" id="up">Op ½</button><button class="btn on" id="playScale">▶ Spil</button></div>
+<p style="color:var(--mut);font-size:.85rem;margin:0">Skalaen går fra grundtonen op til kvinten (fx C3 → G3).</p>
+</section>
+
+<section class="box"><h2>3 · Enkelttoner</h2>
+<p>Tryk en tone og syng den. Grøn kant = inden for din fulde stemme (fra målingen), blå = kun falset.</p>
+<div class="keys" id="keys"></div>
+</section>
+
+<section class="box"><h2>4 · Send resultatet til Claude</h2>
+<p>Skriv gerne en note, fx hvilke toner der føltes behagelige, og hvor det begyndte at presse.</p>
+<textarea id="memo" rows="2" placeholder="fx: behageligt op til D4, E4 presser"></textarea>
+<div class="row"><button class="btn" id="copy">📋 Kopiér resultat</button><span id="copied" style="color:var(--ok)"></span></div>
+</section>
+</main>
+<script>
+const NOTES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const nm=m=>NOTES[(m%12+12)%12]+(Math.floor(m/12)-1);const hz=m=>440*Math.pow(2,(m-69)/12);
+let ctx=null;function ac(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();return ctx;}
+function tone(m,t0,dur){const c=ac(),g=c.createGain(),o1=c.createOscillator(),o2=c.createOscillator(),g2=c.createGain();
+ o1.type="triangle";o2.type="sine";o1.frequency.value=hz(m);o2.frequency.value=hz(m)*2;g2.gain.value=.25;
+ o1.connect(g);o2.connect(g2).connect(g);g.connect(c.destination);
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.03);g.gain.setValueAtTime(.3,t0+dur-.08);g.gain.linearRampToValueAtTime(0,t0+dur);
+ o1.start(t0);o2.start(t0);o1.stop(t0+dur+.05);o2.stop(t0+dur+.05);}
+// state
+const S=JSON.parse(localStorage.getItem("range")||'{"lo":null,"hi":null,"fh":null}');
+let mode="full";const save=()=>{localStorage.setItem("range",JSON.stringify(S));render();};
+function render(){lo.textContent=S.lo!=null?nm(S.lo):"–";hi.textContent=S.hi!=null?nm(S.hi):"–";fh.textContent=S.fh!=null?nm(S.fh):"–";
+ span.textContent=(S.lo!=null&&S.hi!=null)?`Fuld stemme: ${S.hi-S.lo} halvtoner (${((S.hi-S.lo)/12).toFixed(1)} oktaver)`:"";
+ document.querySelectorAll(".keys button").forEach(b=>{const m=+b.dataset.m;b.classList.toggle("in",S.lo!=null&&S.hi!=null&&m>=S.lo&&m<=S.hi);
+  b.classList.toggle("fal",S.hi!=null&&S.fh!=null&&m>S.hi&&m<=S.fh);});}
+mFull.onclick=()=>{mode="full";mFull.classList.add("on");mFal.classList.remove("on");};
+mFal.onclick=()=>{mode="fal";mFal.classList.add("on");mFull.classList.remove("on");};
+reset.onclick=()=>{if(confirm("Nulstil målingen?")){S.lo=S.hi=S.fh=null;save();}};
+// keys E2..C5
+for(let m=40;m<=72;m++){const b=document.createElement("button");b.dataset.m=m;b.textContent=nm(m);if(NOTES[m%12].includes("#"))b.className="s";
+ b.onclick=()=>tone(m,ac().currentTime+.02,1.6);keys.appendChild(b);}
+// scale
+let root=48;const upd=()=>scaleRoot.textContent=nm(root);upd();
+up.onclick=()=>{root=Math.min(72,root+1);upd();playScale.onclick();};dn.onclick=()=>{root=Math.max(36,root-1);upd();playScale.onclick();};
+playScale.onclick=()=>{const t=ac().currentTime+.05;[0,2,4,5,7,5,4,2,0].forEach((s,i)=>tone(root+s,t+i*.42,i==8?.9:.4));};
+// mic with YIN pitch detection
+let on=false,stream=null,raf=null,hist=[];
+mic.onclick=async()=>{if(on){on=false;cancelAnimationFrame(raf);stream.getTracks().forEach(t=>t.stop());mic.classList.remove("on");mic.textContent="🎤 Start mikrofon";return;}
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}catch(e){alert("Mikrofonen blev ikke tilladt.");return;}
+ const c=ac(),an=c.createAnalyser();an.fftSize=2048;c.createMediaStreamSource(stream).connect(an);on=true;mic.classList.add("on");mic.textContent="⏹ Stop";
+ const buf=new Float32Array(2048);
+ const loop=()=>{an.getFloatTimeDomainData(buf);const f=yin(buf,c.sampleRate),t=performance.now();
+  if(f>0){const m=12*Math.log2(f/440)+69;now.textContent=nm(Math.round(m));hz.textContent=Math.round(f)+" Hz";hist.push([t,m]);}
+  else{now.textContent="–";hist=[];}
+  hist=hist.filter(h=>t-h[0]<500);
+  if(hist.length>=8&&t-hist[0][0]>400){const ms=hist.map(h=>h[1]),mx=Math.max(...ms),mn=Math.min(...ms);
+   if(mx-mn<0.8){const r=Math.round(ms.sort((a,b)=>a-b)[ms.length>>1]);
+    if(mode==="full"){if(S.lo==null||r<S.lo){S.lo=r;save();}if(S.hi==null||r>S.hi){S.hi=r;save();}}
+    else if(S.fh==null||r>S.fh){S.fh=r;save();}}}
+  raf=requestAnimationFrame(loop);};loop();};
+function yin(b,sr){let rms=0;for(const v of b)rms+=v*v;if(Math.sqrt(rms/b.length)<.015)return -1;
+ const W=1024,minT=Math.floor(sr/1100),maxT=Math.floor(sr/65),d=new Float32Array(maxT+2);
+ for(let t=1;t<=maxT+1;t++){let s=0;for(let i=0;i<W;i++){const x=b[i]-b[i+t];s+=x*x;}d[t]=s;}
+ let run=0;for(let t=1;t<=maxT+1;t++){run+=d[t];d[t]=d[t]*t/(run||1);}
+ for(let t=minT;t<=maxT;t++){if(d[t]<.12){while(t+1<=maxT&&d[t+1]<d[t])t++;
+  const a=d[t-1],bb=d[t],cc=d[t+1],sh=(a-cc)/(2*(a-2*bb+cc)||1);return sr/(t+(isFinite(sh)?sh:0));}}
+ return -1;}
+copy.onclick=()=>{const txt=`Stemmeomfang: dybeste ${S.lo!=null?nm(S.lo):"?"}, højeste fuld stemme ${S.hi!=null?nm(S.hi):"?"}, højeste falset ${S.fh!=null?nm(S.fh):"?"}. Skala: komfortabel top omkring grundtone ${nm(root)}. Note: ${memo.value||"-"}`;
+ navigator.clipboard.writeText(txt).then(()=>copied.textContent="Kopieret ✓",()=>prompt("Kopiér:",txt));};
+render();
+</script></body></html>
