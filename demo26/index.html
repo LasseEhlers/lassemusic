@@ -77,19 +77,34 @@ audio{width:100%;filter:invert(1) hue-rotate(180deg) saturate(.6);border-radius:
 </main>
 <script>
 // Continuous play: when a demo ends the next starts, after the last it goes back to the first.
+// Phones (screen locked / browser in background) often refuse to start a different player,
+// so if that fails the player that just ended carries on with the next song itself.
 const players=[...document.querySelectorAll("audio")];
+const srcs=players.map(a=>a.getAttribute("src"));
+let cur=0;
 players.forEach((a,i)=>{
-  a.addEventListener("play",()=>{players.forEach(o=>{if(o!==a)o.pause()});setSession(i)});
-  a.addEventListener("ended",()=>playAt((i+1)%players.length));
+  a.addEventListener("play",()=>{
+    players.forEach(o=>{if(o!==a)o.pause()});
+    const k=srcs.indexOf(a.getAttribute("src")); cur=k<0?i:k; setSession(a);
+  });
+  a.addEventListener("ended",()=>step(a,1));
 });
-function playAt(i){const a=players[i];a.currentTime=0;a.play().catch(()=>{})}
-function setSession(i){
+function step(a,d){
+  const j=(cur+d+srcs.length)%srcs.length, b=players[j];
+  if(b.getAttribute("src")!==srcs[j])b.src=srcs[j];
+  b.currentTime=0;
+  b.play().catch(()=>{a.src=srcs[j];a.play().catch(()=>{})});
+}
+// Back on the page: give any player that took over another song its own song again.
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;
+  players.forEach((a,i)=>{if(a.paused&&a.getAttribute("src")!==srcs[i])a.src=srcs[i]})});
+function setSession(a){
   if(!("mediaSession" in navigator))return;
-  const t=players[i].closest(".demo").querySelector("h2").textContent;
+  const t=players[cur].closest(".demo").querySelector("h2").textContent;
   navigator.mediaSession.metadata=new MediaMetadata({title:t,artist:"Lasse Ehlers",album:"Demos",
     artwork:[{src:new URL("/img/logo.png",location.href).href,sizes:"512x512",type:"image/png"}]});
-  navigator.mediaSession.setActionHandler("nexttrack",()=>{players[i].pause();playAt((i+1)%players.length)});
-  navigator.mediaSession.setActionHandler("previoustrack",()=>{players[i].pause();playAt((i-1+players.length)%players.length)});
+  navigator.mediaSession.setActionHandler("nexttrack",()=>{a.pause();step(a,1)});
+  navigator.mediaSession.setActionHandler("previoustrack",()=>{a.pause();step(a,-1)});
 }
 </script>
 </body>
