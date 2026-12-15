@@ -1,0 +1,37 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Seal song log</title>
+<style>body{margin:0;background:#07090d;color:#e8e6df;font:16px/1.55 system-ui,sans-serif}main{max-width:640px;margin:0 auto;padding:22px}
+h1{font-size:1.3rem}code{background:#141a22;padding:.1rem .35rem;border-radius:4px;word-break:break-all;font-size:.85rem}
+.box{background:#0e1219;border:1px solid #263040;border-radius:8px;padding:14px;margin:14px 0}
+button{background:#e0a830;color:#111;border:0;border-radius:8px;padding:12px 20px;font-size:1.05rem;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}#msg{margin-top:14px}.ok{color:#7fd17f}.err{color:#ff8a7a}.lead{color:#9aa3ad}</style></head>
+<body><main>
+<h1>🔏 Seal song log</h1>
+<p class="lead">Puts only a fingerprint (SHA-256) of the private log on Hive. The song itself stays private until it is published.</p>
+<div class="box" id="info">No data in the link.</div>
+<p>Account: <input id="acc" value="lasseehlers" style="background:#141a22;color:#e8e6df;border:1px solid #263040;border-radius:6px;padding:6px"></p>
+<button id="go" disabled>Sign with Hive Keychain</button>
+<div id="msg"></div>
+</main>
+<script>
+const q=new URLSearchParams(location.search);
+const c=q.get('c'),n=parseInt(q.get('n')),l=parseInt(q.get('l')),h=(q.get('h')||'').toLowerCase();
+const okData=c&&/^[a-z0-9-]{1,40}$/.test(c)&&n>0&&l>0&&/^[0-9a-f]{64}$/.test(h);
+const info=document.getElementById('info'),btn=document.getElementById('go'),msg=document.getElementById('msg');
+if(okData){
+  info.innerHTML='Song log: <b></b><br>Seal no.: <b></b> · log size: <b></b> bytes<br>SHA-256: <code></code>';
+  const b=info.querySelectorAll('b');b[0].textContent=c;b[1].textContent=n;b[2].textContent=l;info.querySelector('code').textContent=h;
+  btn.disabled=false;
+}
+btn.onclick=()=>{
+  if(!window.hive_keychain){msg.className='err';msg.textContent='Hive Keychain not found in this browser.';return;}
+  const acc=document.getElementById('acc').value.trim().toLowerCase();
+  const payload=JSON.stringify({v:1,code:c,n:n,len:l,sha256:h});
+  btn.disabled=true;msg.className='';msg.textContent='Waiting for Keychain…';
+  window.hive_keychain.requestCustomJson(acc,'lassemusic_songlog','Posting',payload,'Seal song log '+c+' #'+n,(r)=>{
+    if(r&&r.success){const tx=(r.result&&(r.result.id||r.result.tx_id))||'';
+      msg.className='ok';msg.textContent='✅ Signed. Tx: '+tx+'  (tell Claude: "signed")';}
+    else{msg.className='err';msg.textContent='Not signed: '+((r&&r.message)||'cancelled');btn.disabled=false;}
+  });
+};
+</script></body></html>
