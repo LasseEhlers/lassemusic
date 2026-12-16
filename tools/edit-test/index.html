@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Edit test · Lasse Music tools</title>
+<style>
+body{background:#0b0d10;color:#e8e8e8;font:16px system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px}
+h1{font-size:1.2rem}button{background:#e9b949;color:#111;border:0;border-radius:8px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;margin:6px 8px 6px 0}
+button:disabled{opacity:.35;cursor:default}code,pre{background:#15181d;border-radius:6px;padding:2px 6px;word-break:break-all}pre{padding:10px;white-space:pre-wrap;max-height:180px;overflow:auto;font-size:.8rem}
+#log div{margin:4px 0}.ok{color:#7ddc8a}.bad{color:#ff8a7a}small{color:#888}
+</style></head><body>
+<h1>Edit test on Hive</h1>
+<p><small>Tests whether a post can be edited twice right after each other. Step 1 adds an invisible HTML comment at the end of the post (readers see nothing). Step 2 puts the exact original text back. Both are signed by you in Hive Keychain.</small></p>
+<p>Post: <code id="pp"></code></p>
+<div id="info">Loading the post from the chain…</div>
+<p><button id="b1" disabled>1 · Test edit (invisible)</button><button id="b2" disabled>2 · Restore the original</button></p>
+<div id="log"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const author=q.get('a')||'lasseehlers', permlink=q.get('p')||'';
+document.getElementById('pp').textContent='@'+author+'/'+permlink;
+const NODES=['https://api.hive.blog','https://api.deathwing.me','https://hive-api.arcange.eu'];
+let orig=null, t1=null;
+function log(m,c){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+'  '+m;if(c)d.className=c;document.getElementById('log').appendChild(d)}
+async function rpc(method,params){for(const n of NODES){try{const r=await fetch(n,{method:'POST',body:JSON.stringify({jsonrpc:'2.0',method,params,id:1})});const j=await r.json();if(j.result)return j.result}catch(e){}}throw new Error('no node answered')}
+async function load(){
+  if(!/^[a-z0-9-]{3,255}$/.test(permlink)){document.getElementById('info').textContent='Missing or bad ?p= permlink';return}
+  const c=await rpc('condenser_api.get_content',[author,permlink]);
+  if(!c||!c.body){document.getElementById('info').textContent='Post not found';return}
+  if(!orig){orig=c;document.getElementById('info').innerHTML='Loaded: <b></b><br><small>'+c.body.length+' characters, last edit '+c.last_update+' UTC</small><pre></pre>';
+    document.querySelector('#info b').textContent=c.title;document.querySelector('#info pre').textContent=c.body.slice(-400);}
+  return c}
+function post(body,label){
+  return new Promise(res=>{
+    if(!window.hive_keychain){log('Hive Keychain not found in this browser','bad');return res(false)}
+    hive_keychain.requestPost(author,orig.title,body,orig.parent_permlink,orig.parent_author||'',orig.json_metadata,permlink,'',r=>{
+      if(r&&r.success){log(label+': signed and sent ✔ tx '+((r.result&&(r.result.id||r.result.tx_id))||''),'ok');res(true)}
+      else{log(label+': FAILED: '+(r&&(r.message||r.error)||'unknown'),'bad');res(false)}})})}
+document.getElementById('b1').onclick=async()=>{
+  const b=orig.body.replace(/\s+$/,'')+'\n\n<!-- edit test '+new Date().toISOString()+' -->';
+  if(await post(b,'Step 1 (test edit)')){t1=Date.now();document.getElementById('b2').disabled=false;document.getElementById('b1').disabled=true;log('Now press step 2 straight away.')}}
+document.getElementById('b2').onclick=async()=>{
+  const ok=await post(orig.body,'Step 2 (restore)');
+  if(ok){log('Seconds between the two edits: '+Math.round((Date.now()-t1)/1000),'ok');
+    setTimeout(async()=>{const c=await rpc('condenser_api.get_content',[author,permlink]);
+      log(c.body===orig.body?'Checked on chain: the post is EXACTLY the original again ✔':'Checked on chain: the body is NOT the original yet (wait a few seconds and reload)',c.body===orig.body?'ok':'bad')},6000)}}
+load().then(c=>{if(c)document.getElementById('b1').disabled=false}).catch(e=>{document.getElementById('info').textContent='Error: '+e.message});
+</script></body></html>
