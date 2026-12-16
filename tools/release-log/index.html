@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Release song logs · Lasse Music tools</title>
+<style>
+body{background:#0b0d10;color:#e8e8e8;font:16px system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 16px}
+h1{font-size:1.2rem}.row{border-top:1px solid #222;padding:14px 0}.row h2{font-size:1rem;margin:0 0 6px}
+button{background:#e9b949;color:#111;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;margin:4px 8px 4px 0}
+button:disabled{opacity:.3;cursor:default}.ok{color:#7ddc8a}.bad{color:#ff8a7a}small{color:#888}.st div{font-size:.9rem;margin:2px 0}
+</style></head><body>
+<h1>Release the song logs on Hive</h1>
+<p><small>For each post: <b>1</b> edits the post to the full songwriting log (the version whose fingerprint is on chain). <b>2</b> puts back the EXACT text the post has now, loaded from the chain when this page opened. Do 1 and then 2 for one song at a time. Both are signed by you in Hive Keychain.</small></p>
+<div id="rows"></div>
+<script>
+const SONGS=[['song-00a','Billy Blue'],['song-00b','Wild Love Child'],['song-00c','Now the War Is Over'],['song-001','Bring Me Home for Christmas'],['song-002','Stadig ingen jul for Lasse'],['song-003','Jul över sundet']];
+const A='lasseehlers',NODES=['https://api.hive.blog','https://api.deathwing.me','https://hive-api.arcange.eu'];
+async function rpc(m,p){for(const n of NODES){try{const r=await fetch(n,{method:'POST',body:JSON.stringify({jsonrpc:'2.0',method:m,params:p,id:1})});const j=await r.json();if(j.result)return j.result}catch(e){}}throw new Error('no node answered')}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function post(o,body){return new Promise(res=>{if(!window.hive_keychain)return res('Hive Keychain not found');
+  hive_keychain.requestPost(A,o.title,body,o.parent_permlink,'',o.json_metadata,o.permlink,'',r=>res(r&&r.success?true:(r&&(r.message||r.error))||'failed'))})}
+async function waitBody(p,body){for(let i=0;i<8;i++){await sleep(3000);const c=await rpc('condenser_api.get_content',[A,p]);if(c.body===body)return true}return false}
+for(const [code,name] of SONGS){
+  const d=document.createElement('div');d.className='row';d.innerHTML='<h2></h2><button disabled>1 · Show the log</button><button disabled>2 · Back to the release text</button><div class="st"></div>';
+  d.querySelector('h2').textContent=name;document.getElementById('rows').appendChild(d);
+  const [b1,b2]=d.querySelectorAll('button'),st=d.querySelector('.st');
+  const say=(m,c)=>{const x=document.createElement('div');x.textContent=new Date().toLocaleTimeString()+'  '+m;if(c)x.className=c;st.appendChild(x)};
+  (async()=>{
+    const data=await (await fetch('data/'+code+'.json?v=1')).json();
+    const orig=await rpc('condenser_api.get_content',[A,data.permlink]);
+    if(!orig||!orig.body){say('post not found','bad');return}
+    if(orig.body.includes('songlog:begin')){say('This post already shows a log. Not loading it as the release text. Ask Linux.','bad');return}
+    say('Release text loaded from chain: '+orig.body.length+' characters, last edit '+orig.last_update+' UTC');
+    b1.disabled=false;
+    b1.onclick=async()=>{b1.disabled=true;const r=await post(orig,data.body);
+      if(r!==true){say('Step 1 failed: '+r,'bad');b1.disabled=false;return}
+      say('Step 1 signed. Checking the chain…');
+      if(await waitBody(data.permlink,data.body)){say('On chain: the post shows the full log ✔','ok');b2.disabled=false}
+      else{say('Not visible on chain yet. You may still press 2.','bad');b2.disabled=false}};
+    b2.onclick=async()=>{b2.disabled=true;const r=await post(orig,orig.body);
+      if(r!==true){say('Step 2 failed: '+r+' (press again)','bad');b2.disabled=false;return}
+      say('Step 2 signed. Checking the chain…');
+      const ok=await waitBody(data.permlink,orig.body);
+      say(ok?'Done: the post is EXACTLY its release text again ✔':'Not confirmed yet: tell Linux (the release text is backed up)',ok?'ok':'bad')};
+  })().catch(e=>say('Error: '+e.message,'bad'));
+}
+</script></body></html>
