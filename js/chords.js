@@ -8,7 +8,9 @@
   var css = document.createElement('style');
   css.textContent =
     '.chordbar{margin:.6rem 0 0}' +
-    '.chordbar label{display:inline-flex;gap:.6rem;align-items:center;cursor:pointer;color:var(--gold,#e9b949);font:600 .78rem/1 var(--mono,monospace);letter-spacing:.06em;user-select:none}' +
+    '.chordbar label{display:inline-flex;gap:.6rem;align-items:center;cursor:pointer;color:var(--gold,#e9b949);font:600 .78rem/1 var(--mono,monospace);letter-spacing:.06em;user-select:none;border:1px solid var(--gold,#e9b949);border-radius:999px;padding:.35rem .95rem .35rem .4rem;transition:background .2s}' +
+    '.chordbar label:hover{background:rgba(233,185,73,.1)}' +
+    '.chordbar label:has(input:checked){background:rgba(233,185,73,.16)}' +
     '.chordbar input{position:absolute;opacity:0;width:1px;height:1px}' +
     '.chordbar .sw{position:relative;width:2.4rem;height:1.3rem;border:1px solid var(--gold,#e9b949);border-radius:999px;transition:background .2s}' +
     '.chordbar .sw::after{content:"";position:absolute;top:.15rem;left:.15rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--gold,#e9b949);transition:transform .2s,background .2s}' +
