@@ -1,0 +1,55 @@
+/* Lasse Music: chord view toggle for song pages.
+   Detailed = chords over the words (the <pre> blocks in .lyr, chords in <i>).
+   Simple   = one chord line per section, lyrics as plain text (default, same as the posts).
+   The choice is remembered in the browser. */
+(function () {
+  var lyr = document.querySelector('.lyr');
+  if (!lyr) return;
+  var css = document.createElement('style');
+  css.textContent =
+    '.chordbar{display:flex;gap:.5rem;align-items:center;margin:.6rem 0 0}' +
+    '.chordbar button{background:transparent;color:var(--gold,#e9b949);border:1px solid var(--gold,#e9b949);border-radius:999px;padding:.38rem .9rem;font:600 .78rem/1 var(--mono,monospace);letter-spacing:.06em;cursor:pointer}' +
+    '.chordbar button[aria-pressed="true"]{background:var(--gold,#e9b949);color:#111}' +
+    '.lyr .simple{margin:0}.lyr .simple .cl{font-family:var(--mono,monospace);color:var(--gold,#e9b949);font-weight:700;font-size:min(.88rem,3.2vw);margin:0 0 .25rem}' +
+    '.lyr .simple .tx{margin:0;line-height:1.7;font-size:.95rem}' +
+    '.lyr.mode-simple pre.det{display:none}.lyr.mode-detailed .simple{display:none}';
+  document.head.appendChild(css);
+
+  function seqText(ch) {
+    // collapse a repeated pattern: Em G Em G -> "Em G (x2)"
+    for (var len = 1; len <= ch.length / 2; len++) {
+      if (ch.length % len) continue;
+      var ok = true;
+      for (var i = len; i < ch.length; i++) if (ch[i] !== ch[i % len]) { ok = false; break; }
+      if (ok) return ch.slice(0, len).join('  ') + '  (x' + ch.length / len + ')';
+    }
+    return ch.join('  ');
+  }
+
+  lyr.querySelectorAll('pre').forEach(function (pre) {
+    var lines = pre.innerHTML.split('\n'), chords = [], text = [];
+    lines.forEach(function (l) {
+      var m = l.match(/^<i>(.*)<\/i>$/);
+      if (m) { m[1].trim().split(/\s+/).forEach(function (c) { if (c) chords.push(c); }); }
+      else if (l.trim()) text.push(l);
+    });
+    if (!text.length || !chords.length) return; // chord-only or chord-less blocks (intro, solo, outro) look the same in both views
+    pre.classList.add('det');
+    var d = document.createElement('div'); d.className = 'simple';
+    if (chords.length) { var c = document.createElement('p'); c.className = 'cl'; c.textContent = seqText(chords); d.appendChild(c); }
+    var t = document.createElement('p'); t.className = 'tx'; t.innerHTML = text.join('<br>'); d.appendChild(t);
+    pre.parentNode.insertBefore(d, pre);
+  });
+
+  var bar = document.createElement('div'); bar.className = 'chordbar';
+  bar.innerHTML = '<button type="button" data-m="simple">Simple chords</button><button type="button" data-m="detailed">Detailed chords</button>';
+  lyr.parentNode.insertBefore(bar, lyr);
+  function set(m) {
+    lyr.classList.remove('mode-simple', 'mode-detailed'); lyr.classList.add('mode-' + m);
+    bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === m ? 'true' : 'false'); });
+    try { localStorage.setItem('lm-chords', m); } catch (e) {}
+  }
+  bar.addEventListener('click', function (e) { if (e.target.dataset.m) set(e.target.dataset.m); });
+  var saved = null; try { saved = localStorage.getItem('lm-chords'); } catch (e) {}
+  set(saved === 'detailed' ? 'detailed' : 'simple');
+})();
