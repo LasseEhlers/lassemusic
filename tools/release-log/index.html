@@ -11,7 +11,7 @@ button:disabled{opacity:.3;cursor:default}.ok{color:#7ddc8a}.bad{color:#ff8a7a}s
 <p><small>For each post: <b>1</b> edits the post to the full songwriting log (the version whose fingerprint is on chain). <b>2</b> puts back the EXACT text the post has now, loaded from the chain when this page opened. Do 1 and then 2 for one song at a time. Both are signed by you in Hive Keychain.</small></p>
 <div id="rows"></div>
 <script>
-const SONGS=[['song-00a','Billy Blue'],['song-00b','Wild Love Child'],['song-00c','Now the War Is Over'],['song-001','Bring Me Home for Christmas'],['song-002','Stadig ingen jul for Lasse'],['song-003','Jul över sundet']];
+const SONGS=[['song-004','O Brasil no meu coração']];
 const A='lasseehlers',NODES=['https://api.hive.blog','https://api.deathwing.me','https://hive-api.arcange.eu'];
 async function rpc(m,p){for(const n of NODES){try{const r=await fetch(n,{method:'POST',body:JSON.stringify({jsonrpc:'2.0',method:m,params:p,id:1})});const j=await r.json();if(j.result)return j.result}catch(e){}}throw new Error('no node answered')}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
