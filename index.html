@@ -202,17 +202,23 @@ footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);f
 </footer>
 <script>
 // Continuous play: when a song ends the next starts, after the last it goes back to the first.
-const players=[...document.querySelectorAll("audio")];
+// The music video is part of the list, so it hands over to the next song when it ends.
+const players=[...document.querySelectorAll("audio, video.mv")];
 players.forEach((a,i)=>{
   a.addEventListener("play",()=>{players.forEach(o=>{if(o!==a)o.pause()});setSession(i)});
-  a.addEventListener("ended",()=>playAt((i+1)%players.length));
+  a.addEventListener("ended",()=>{leaveFullscreen(a);playAt((i+1)%players.length)});
 });
-function playAt(i){const a=players[i];a.currentTime=0;a.play().catch(()=>{})}
+function leaveFullscreen(v){
+  if(v.tagName!=="VIDEO")return;
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+  else if(v.webkitDisplayingFullscreen&&v.webkitExitFullscreen)v.webkitExitFullscreen();
+}
+function playAt(i){const a=players[i];a.currentTime=0;a.play().catch(()=>{});a.closest(".song")?.scrollIntoView({behavior:"smooth",block:"center"})}
 function setSession(i){
   if(!("mediaSession" in navigator))return;
   const art=players[i].closest(".song");
   navigator.mediaSession.metadata=new MediaMetadata({title:art.querySelector("h2").textContent,artist:"Lasse Ehlers",album:"Lasse Music",
-    artwork:[{src:new URL(art.querySelector("img").getAttribute("src"),location.href).href,sizes:"1200x1200",type:"image/jpeg"}]});
+    artwork:[{src:new URL(art.querySelector("img")?.getAttribute("src")||players[i].getAttribute("poster"),location.href).href,sizes:"1200x1200",type:"image/jpeg"}]});
   navigator.mediaSession.setActionHandler("nexttrack",()=>{players[i].pause();playAt((i+1)%players.length)});
   navigator.mediaSession.setActionHandler("previoustrack",()=>{players[i].pause();playAt((i-1+players.length)%players.length)});
 }
