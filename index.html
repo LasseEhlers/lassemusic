@@ -228,5 +228,6 @@ document.querySelectorAll('.subs').forEach(box=>{const v=document.getElementById
   box.querySelectorAll('button').forEach(b=>{const on=b.dataset.l===lang;b.style.background=on?'#e0a830':'none';b.style.color=on?'#111':'#e0a830';b.setAttribute('aria-pressed',on)})};
  box.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.l));pick('off')});
 </script>
+<script>addEventListener("load",()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50)})</script>
 </body>
 </html>
