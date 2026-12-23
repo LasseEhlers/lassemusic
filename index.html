@@ -93,11 +93,12 @@ footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);f
 
 <h2 class="sect">Christmas 2026</h2>
 <article class="song" id="music-video">
-  <video class="mv" controls playsinline preload="none" poster="stadig-video/poster.jpg" src="stadig-video/stadig-ingen-jul-for-lasse.mp4?v=1" onplay="this.classList.add('on')"><track kind="subtitles" src="stadig-video/subtitles-en.vtt" srclang="en" label="English"></video>
+  <video id="mvhome" class="mv" controls playsinline preload="none" poster="stadig-video/poster.jpg" src="stadig-video/stadig-ingen-jul-for-lasse.mp4?v=1" onplay="this.classList.add('on')"><track kind="subtitles" src="stadig-video/subtitles-en.vtt" srclang="en" label="English"></video>
   <div>
     <h2>Stadig ingen jul for Lasse (Official Music Video)</h2>
     <div class="meta">2026 · 5:33 · music video · in Danish · released 23 Dec 2026</div>
     <p>The official music video for my first song in Danish. Press play, then the fullscreen button for the full picture.</p>
+    <button class="subbtn" data-v="mvhome" type="button" style="background:none;border:1px solid #e0a830;color:#e0a830;border-radius:6px;padding:.35rem .7rem;font:inherit;font-size:.78rem;cursor:pointer;margin:.6rem .6rem 0 0">English subtitles: OFF</button>
     <div class="links"><a href="/stadig-video/">open the video page</a><a href="https://lassecash.com/@lasseehlers/stadig-ingen-jul-for-lasse-lyrics-chords" target="_blank" rel="noopener">lyrics &amp; chords</a></div>
   </div>
 </article>
@@ -219,6 +220,11 @@ const big=document.createElement("div");big.id="big";big.innerHTML="<img alt=''>
 document.querySelectorAll(".song img").forEach(im=>im.addEventListener("click",()=>{big.firstChild.src=im.src;big.firstChild.alt=im.alt;big.classList.add("on")}));
 big.addEventListener("click",()=>big.classList.remove("on"));
 addEventListener("keydown",e=>{if(e.key==="Escape")big.classList.remove("on")});
+</script>
+<script>
+document.querySelectorAll('.subbtn').forEach(b=>{const v=document.getElementById(b.dataset.v);
+ const set=on=>{const t=v.textTracks[0];if(t)t.mode=on?'showing':'disabled';b.textContent='English subtitles: '+(on?'ON':'OFF');b.setAttribute('aria-pressed',on)};
+ set(false);b.onclick=()=>set(b.getAttribute('aria-pressed')!=='true')});
 </script>
 </body>
 </html>

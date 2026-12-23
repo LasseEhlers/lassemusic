@@ -43,8 +43,14 @@ audio{width:100%;filter:invert(1) hue-rotate(180deg) saturate(.6);border-radius:
 <main style="max-width:1100px">
 <h1>Stadig ingen jul for Lasse</h1>
 <p class="lead">Official music video · 5:33</p>
-<video controls playsinline preload="metadata" poster="poster.jpg" src="stadig-ingen-jul-for-lasse.mp4?v=1" style="display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;border:1px solid var(--line)"><track kind="subtitles" src="subtitles-en.vtt" srclang="en" label="English"></video>
+<video id="mv" controls playsinline preload="metadata" poster="poster.jpg" src="stadig-ingen-jul-for-lasse.mp4?v=1" style="display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;border:1px solid var(--line)"><track kind="subtitles" src="subtitles-en.vtt" srclang="en" label="English"></video>
+<button class="subbtn" data-v="mv" type="button" style="background:none;border:1px solid #e0a830;color:#e0a830;border-radius:6px;padding:.35rem .7rem;font:inherit;font-size:.78rem;cursor:pointer;margin:.6rem .6rem 0 0">English subtitles: OFF</button>
 <p class="lead" style="margin-top:1.5rem"><a href="https://lassecash.com/@lasseehlers/stadig-ingen-jul-for-lasse-lyrics-chords" target="_blank" rel="noopener" style="color:var(--gold)">Lyrics &amp; chords</a> · <a href="/" style="color:var(--gold)">← All songs on lassemusic.com</a></p>
 </main>
+<script>
+document.querySelectorAll('.subbtn').forEach(b=>{const v=document.getElementById(b.dataset.v);
+ const set=on=>{const t=v.textTracks[0];if(t)t.mode=on?'showing':'disabled';b.textContent='English subtitles: '+(on?'ON':'OFF');b.setAttribute('aria-pressed',on)};
+ set(false);b.onclick=()=>set(b.getAttribute('aria-pressed')!=='true')});
+</script>
 </body>
 </html>
