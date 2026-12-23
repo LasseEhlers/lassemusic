@@ -9,7 +9,7 @@ button:disabled{opacity:.35;cursor:default}code,pre{background:#15181d;border-ra
 </style></head><body>
 <h1>New Hive post: the music video</h1>
 <p>Title: <b id="tt"></b><br>Link: <code id="pl"></code><br>Tags: <code id="tg"></code></p>
-<p>Cover image (clickable in the post, opens the video):<br><img src="/stadig-video/og.jpg" alt="cover" style="width:100%;border-radius:6px;margin-top:6px"></p>
+<p>Cover image (clickable in the post, opens the video):<br><img src="/stadig-video/og.jpg?v=2" alt="cover" style="width:100%;border-radius:6px;margin-top:6px"></p>
 <div id="info">Checking the chain…</div>
 <pre id="bd"></pre>
 <p><button id="b1" disabled>Sign and publish in Keychain</button></p>
@@ -19,7 +19,7 @@ const A='lasseehlers',P="stadig-music-video",T="Stadig ingen jul for Lasse: the 
 const NODES=['https://api.hive.blog','https://api.deathwing.me','https://hive-api.arcange.eu'];
 document.getElementById('tt').textContent=T;document.getElementById('pl').textContent='lassecash.com/@'+A+'/'+P;document.getElementById('tg').textContent=M.tags.join(' ');document.getElementById('bd').textContent=B;
 function log(m,c){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+'  '+m;if(c)d.className=c;document.getElementById('log').appendChild(d)}
-async function rpc(method,params){for(const n of NODES){try{const r=await fetch(n,{method:'POST',body:JSON.stringify({jsonrpc:'2.0',method,params,id:1})});const j=await r.json();if(j.result)return j.result}catch(e){}}throw new Error('no node answered')}
+async function rpc(method,params){for(const n of NODES){try{const r=await fetch(n,{method:'POST',body:JSON.stringify({jsonrpc:'2.0',method,params,id:1}),signal:AbortSignal.timeout(6000)});const j=await r.json();if(j.result)return j.result}catch(e){}}throw new Error('no node answered')}
 const live='<a href="https://lassecash.com/@'+A+'/'+P+'" target="_blank">open it on lassecash.com</a>';
 rpc('condenser_api.get_content',[A,P]).then(c=>{
   if(c&&c.body){document.getElementById('info').innerHTML='<span class="ok">Already published.</span> '+live;return}
