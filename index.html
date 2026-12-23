@@ -93,12 +93,12 @@ footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);f
 
 <h2 class="sect">Christmas 2026</h2>
 <article class="song" id="music-video">
-  <video id="mvhome" class="mv" controls playsinline preload="none" poster="stadig-video/poster.jpg" src="stadig-video/stadig-ingen-jul-for-lasse.mp4?v=1" onplay="this.classList.add('on')"><track kind="subtitles" src="stadig-video/subtitles-en.vtt" srclang="en" label="English"></video>
+  <video id="mvhome" class="mv" controls playsinline preload="none" poster="stadig-video/poster.jpg" src="stadig-video/stadig-ingen-jul-for-lasse.mp4?v=1" onplay="this.classList.add('on')"><track kind="subtitles" src="stadig-video/subtitles-en.vtt" srclang="en" label="English"><track kind="subtitles" src="stadig-video/subtitles-pt.vtt" srclang="pt" label="Português"></video>
   <div>
     <h2>Stadig ingen jul for Lasse (Official Music Video)</h2>
     <div class="meta">2026 · 5:33 · music video · in Danish · released 23 Dec 2026</div>
     <p>The official music video for my first song in Danish. Press play, then the fullscreen button for the full picture.</p>
-    <button class="subbtn" data-v="mvhome" type="button" style="background:none;border:1px solid #e0a830;color:#e0a830;border-radius:6px;padding:.35rem .7rem;font:inherit;font-size:.78rem;cursor:pointer;margin:.6rem .6rem 0 0">English subtitles: OFF</button>
+    <div class="subs" data-v="mvhome" style="font-size:.76rem;color:#8492a5">Subtitles: <button type="button" data-l="off" style="background:none;border:1px solid #e0a830;color:#e0a830;border-radius:6px;padding:.3rem .6rem;font:inherit;font-size:.76rem;cursor:pointer;margin:.6rem .35rem 0 0">Off</button><button type="button" data-l="en" style="background:none;border:1px solid #e0a830;color:#e0a830;border-radius:6px;padding:.3rem .6rem;font:inherit;font-size:.76rem;cursor:pointer;margin:.6rem .35rem 0 0">English</button><button type="button" data-l="pt" style="background:none;border:1px solid #e0a830;color:#e0a830;border-radius:6px;padding:.3rem .6rem;font:inherit;font-size:.76rem;cursor:pointer;margin:.6rem .35rem 0 0">Português</button></div>
     <div class="links"><a href="https://lassecash.com/@lasseehlers/stadig-music-video" target="_blank" rel="noopener">read the post</a><a href="/stadig-video/">open the video page</a><a href="https://lassecash.com/@lasseehlers/stadig-ingen-jul-for-lasse-lyrics-chords" target="_blank" rel="noopener">lyrics &amp; chords</a></div>
   </div>
 </article>
@@ -222,9 +222,10 @@ big.addEventListener("click",()=>big.classList.remove("on"));
 addEventListener("keydown",e=>{if(e.key==="Escape")big.classList.remove("on")});
 </script>
 <script>
-document.querySelectorAll('.subbtn').forEach(b=>{const v=document.getElementById(b.dataset.v);
- const set=on=>{const t=v.textTracks[0];if(t)t.mode=on?'showing':'disabled';b.textContent='English subtitles: '+(on?'ON':'OFF');b.setAttribute('aria-pressed',on)};
- set(false);b.onclick=()=>set(b.getAttribute('aria-pressed')!=='true')});
+document.querySelectorAll('.subs').forEach(box=>{const v=document.getElementById(box.dataset.v);
+ const pick=lang=>{[...v.textTracks].forEach(t=>t.mode=(t.language===lang)?'showing':'disabled');
+  box.querySelectorAll('button').forEach(b=>{const on=b.dataset.l===lang;b.style.background=on?'#e0a830':'none';b.style.color=on?'#111':'#e0a830';b.setAttribute('aria-pressed',on)})};
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.l));pick('off')});
 </script>
 </body>
 </html>
