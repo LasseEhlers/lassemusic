@@ -76,8 +76,8 @@ audio{width:100%;filter:invert(1) hue-rotate(180deg) saturate(.6);border-radius:
 .sect{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin:2.2rem 0 .8rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}
 .credit{color:var(--dim);font-size:.78rem;margin:.4rem 0 0}
 footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);font-size:.78rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:center}footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--gold)}
-.song video.mv{width:300px;height:300px;border-radius:4px;border:1px solid var(--line);background:#000;object-fit:cover;display:block}.song video.mv.on{object-fit:contain}
-@media(max-width:720px){.song video.mv{width:100%;height:auto;aspect-ratio:1}.song{grid-template-columns:1fr}.song img{width:100%;height:auto;aspect-ratio:1}.tag{display:none}}
+.mvcover{position:relative;display:block;width:300px;height:300px}.mvcover img{cursor:pointer!important}.mvcover .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:rgba(7,9,13,.72);border:2px solid var(--gold);color:var(--gold);font-size:30px;display:grid;place-items:center;padding-left:6px;box-sizing:border-box;transition:transform .15s}.mvcover:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+@media(max-width:720px){.mvcover{width:100%;height:auto;aspect-ratio:1}.song{grid-template-columns:1fr}.song img{width:100%;height:auto;aspect-ratio:1}.tag{display:none}}
 .peekbtn{display:flex;align-items:center;gap:1.1rem;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#1a1408,#10151f 60%);border:2px solid var(--gold);border-radius:10px;padding:.9rem;margin:0 0 2.4rem;box-shadow:0 0 28px rgba(224,168,48,.25);transition:transform .15s,box-shadow .15s}.peekbtn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(224,168,48,.45)}.peekbtn img{width:110px;height:110px;border-radius:6px;object-fit:cover;flex:none}.peekbtn span{display:flex;flex-direction:column;gap:.2rem}.peekbtn small{color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.peekbtn b{font-size:clamp(1.3rem,5vw,1.9rem);font-weight:800;color:var(--cream);line-height:1.1}.peekbtn em{font-style:normal;color:var(--gold);font-size:.85rem;font-weight:700}
 </style>
 </head>
@@ -93,13 +93,12 @@ footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);f
 
 <h2 class="sect">Christmas 2026</h2>
 <article class="song" id="music-video">
-  <video id="mvhome" class="mv" controls playsinline preload="none" poster="stadig-video/poster.jpg" src="stadig-video/stadig-ingen-jul-for-lasse.mp4?v=1" onplay="this.classList.add('on')"><track kind="subtitles" src="stadig-video/subtitles-en.vtt" srclang="en" label="English"><track kind="subtitles" src="stadig-video/subtitles-pt.vtt" srclang="pt" label="Português"></video>
+  <a class="mvcover" href="/stadig-video/" aria-label="Watch the music video"><img src="stadig-video/poster.jpg" alt="Stadig ingen jul for Lasse, official music video"><span class="play">&#9654;</span></a>
   <div>
-    <h2>Stadig ingen jul for Lasse (Official Music Video)</h2>
+    <h2><a href="/stadig-video/" style="color:inherit;text-decoration:none">Stadig ingen jul for Lasse (Official Music Video)</a></h2>
     <div class="meta">2026 · 5:33 · music video · in Danish · released 23 Dec 2026</div>
-    <p>The official music video for my first song in Danish. Press play, then the fullscreen button for the full picture.</p>
-    <div class="subs" data-v="mvhome" style="font-size:.76rem;color:#8492a5">Subtitles: <button type="button" data-l="off" style="background:none;border:1px solid #e0a830;color:#e0a830;border-radius:6px;padding:.3rem .6rem;font:inherit;font-size:.76rem;cursor:pointer;margin:.6rem .35rem 0 0">Off</button><button type="button" data-l="en" style="background:none;border:1px solid #e0a830;color:#e0a830;border-radius:6px;padding:.3rem .6rem;font:inherit;font-size:.76rem;cursor:pointer;margin:.6rem .35rem 0 0">English</button><button type="button" data-l="pt" style="background:none;border:1px solid #e0a830;color:#e0a830;border-radius:6px;padding:.3rem .6rem;font:inherit;font-size:.76rem;cursor:pointer;margin:.6rem .35rem 0 0">Português</button></div>
-    <div class="links"><a href="https://lassecash.com/@lasseehlers/stadig-music-video" target="_blank" rel="noopener">read the post</a><a href="/stadig-video/">open the video page</a><a href="https://lassecash.com/@lasseehlers/stadig-ingen-jul-for-lasse-lyrics-chords" target="_blank" rel="noopener">lyrics &amp; chords</a></div>
+    <p>The official music video for my first song in Danish. With English and Portuguese subtitles.</p>
+    <div class="links"><a href="/stadig-video/">watch the music video</a><a href="https://lassecash.com/@lasseehlers/stadig-music-video" target="_blank" rel="noopener">read the post</a><a href="https://lassecash.com/@lasseehlers/stadig-ingen-jul-for-lasse-lyrics-chords" target="_blank" rel="noopener">lyrics &amp; chords</a></div>
   </div>
 </article>
 <article class="song">
@@ -130,7 +129,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);f
     <div class="meta">2026 · 5:33 · original · in Danish · released 2nd Advent, 6 Dec 2026</div>
     <p>My first song in Danish: "Still no Christmas for Lasse". Alone on Christmas Eve, and the hope of one day a place at the table.</p>
     <audio controls preload="none" src="audio/stadig-ingen-jul-for-lasse.mp3"></audio>
-    <div class="links"><a href="https://lassecash.com/@lasseehlers/stadig-ingen-jul-for-lasse-lyrics-chords" target="_blank" rel="noopener">lyrics &amp; chords</a><a href="#music-video">music video</a></div>
+    <div class="links"><a href="https://lassecash.com/@lasseehlers/stadig-ingen-jul-for-lasse-lyrics-chords" target="_blank" rel="noopener">lyrics &amp; chords</a><a href="/stadig-video/">music video</a></div>
   </div>
 </article>
 <article class="song">
@@ -217,15 +216,9 @@ function setSession(i){
 }
 // Tap a cover to see it large; tap anywhere or press Esc to close.
 const big=document.createElement("div");big.id="big";big.innerHTML="<img alt=''>";document.body.append(big);
-document.querySelectorAll(".song img").forEach(im=>im.addEventListener("click",()=>{big.firstChild.src=im.src;big.firstChild.alt=im.alt;big.classList.add("on")}));
+document.querySelectorAll(".song > img").forEach(im=>im.addEventListener("click",()=>{big.firstChild.src=im.src;big.firstChild.alt=im.alt;big.classList.add("on")}));
 big.addEventListener("click",()=>big.classList.remove("on"));
 addEventListener("keydown",e=>{if(e.key==="Escape")big.classList.remove("on")});
-</script>
-<script>
-document.querySelectorAll('.subs').forEach(box=>{const v=document.getElementById(box.dataset.v);
- const pick=lang=>{[...v.textTracks].forEach(t=>t.mode=(t.language===lang)?'showing':'disabled');
-  box.querySelectorAll('button').forEach(b=>{const on=b.dataset.l===lang;b.style.background=on?'#e0a830':'none';b.style.color=on?'#111':'#e0a830';b.setAttribute('aria-pressed',on)})};
- box.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.l));pick('off')});
 </script>
 </body>
 </html>
