@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Add music video · Lasse Music tools</title>
+<style>
+body{background:#0b0d10;color:#e8e8e8;font:16px system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 16px}
+h1{font-size:1.2rem}button{background:#e9b949;color:#111;border:0;border-radius:8px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;margin:6px 8px 6px 0}
+button:disabled{opacity:.35;cursor:default}code,pre{background:#15181d;border-radius:6px;padding:2px 6px;word-break:break-all}pre{padding:10px;white-space:pre-wrap;max-height:420px;overflow:auto;font-size:.8rem}
+#log div{margin:4px 0}.ok{color:#7ddc8a}.bad{color:#ff8a7a}small{color:#888}label{display:block;margin:8px 0}
+</style></head><body>
+<h1>Add the music video to the song post</h1>
+<p>Post: <code id="pp"></code> · Video: <code id="vv"></code></p>
+<div id="info">Loading the post from the chain…</div>
+<label><input type="checkbox" id="c90" checked> Include the "About the video: 90 hours" section</label>
+<label><input type="checkbox" id="cpl" checked> Include the Larken P.S.</label>
+<h3>Top of the new post</h3><pre id="top"></pre>
+<h3>End of the new post</h3><pre id="end"></pre>
+<p><button id="b1" disabled>Sign and publish the edit in Keychain</button></p>
+<div id="log"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const author='lasseehlers', permlink=q.get('p')||'stadig-ingen-jul-for-lasse-lyrics-chords', vid=q.get('v')||'';
+document.getElementById('pp').textContent='@'+author+'/'+permlink;document.getElementById('vv').textContent=vid||'(missing ?v=)';
+const NODES=['https://api.hive.blog','https://api.deathwing.me','https://hive-api.arcange.eu'];
+const NOTE90="**About the video: \"90 hours\"**\nThe fast job montage around 1:39 squeezes many years of work into a few seconds: studies, ordinary jobs with regular hours, long nights and weekends behind the wheel of a taxi, and years as an entrepreneur where most attempts failed. The bunkers and LasseCash are the ones that lasted. Alongside it all: writing, rehearsing and making music. The man in the pictures changes shape between scenes because those years changed me too. They were hard years, and I didn't want to make them look prettier than they were.", NOTEPS="**P.S.** Wondering what *\"ingen tvang og ingen stat\"* (no force and no state) means? Larken Rose's video **\"What Anarchy Isn't\"** is one of the best explanations of ancap for normal people I have seen, so I take the chance to share it. I don't agree with Larken about everything, but this video is really good, and a big thanks to the woman who presents it so well on camera, his girlfriend at the time:\nhttps://www.youtube.com/watch?v=xMoPBDz5ycA";
+let orig=null;
+function log(m,c){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+'  '+m;if(c)d.className=c;document.getElementById('log').appendChild(d)}
+async function rpc(method,params){for(const n of NODES){try{const r=await fetch(n,{method:'POST',body:JSON.stringify({jsonrpc:'2.0',method,params,id:1})});const j=await r.json();if(j.result)return j.result}catch(e){}}throw new Error('no node answered')}
+function build(){
+  const b=orig.body; const i=b.indexOf('\n\n'); // end of the cover image line
+  const top='**The official music video is out:**\n\nhttps://www.youtube.com/watch?v='+vid+'\n\n';
+  let end='';
+  if(document.getElementById('c90').checked)end+='\n\n---\n\n'+NOTE90;
+  if(document.getElementById('cpl').checked)end+='\n\n'+(end?'':'---\n\n')+NOTEPS;
+  const nb=b.slice(0,i).replace(/\s+$/,'')+'\n\n'+top+b.slice(i).replace(/^\s+/,'').replace(/\s+$/,'')+end;
+  document.getElementById('top').textContent=nb.slice(0,700);document.getElementById('end').textContent=nb.slice(-1600);
+  return nb}
+async function load(){
+  if(!/^[A-Za-z0-9_-]{11}$/.test(vid)){document.getElementById('info').textContent='Missing or bad ?v= YouTube id';return}
+  const c=await rpc('condenser_api.get_content',[author,permlink]);
+  if(!c||!c.body){document.getElementById('info').textContent='Post not found';return}
+  orig=c;
+  if(c.body.includes(vid)){document.getElementById('info').innerHTML='<span class="ok">The video is already in the post. Nothing to do.</span>';return}
+  document.getElementById('info').innerHTML='Loaded: <b></b><br><small>'+c.body.length+' characters, last edit '+c.last_update+' UTC</small>';
+  document.querySelector('#info b').textContent=c.title;build();return c}
+document.getElementById('c90').onchange=build;document.getElementById('cpl').onchange=build;
+document.getElementById('b1').onclick=()=>{
+  if(!window.hive_keychain){log('Hive Keychain not found in this browser','bad');return}
+  const nb=build();document.getElementById('b1').disabled=true;
+  hive_keychain.requestPost(author,orig.title,nb,orig.parent_permlink,orig.parent_author||'',orig.json_metadata,permlink,'',r=>{
+    if(r&&r.success){log('Signed and sent ✔','ok');
+      setTimeout(async()=>{const c=await rpc('condenser_api.get_content',[author,permlink]);
+        log(c.body===nb?'Checked on chain: the edit is live ✔':'Not visible on chain yet, reload in a minute',c.body===nb?'ok':'bad')},6000)}
+    else{log('FAILED: '+(r&&(r.message||r.error)||'unknown'),'bad');document.getElementById('b1').disabled=false}})}
+load().then(c=>{if(c)document.getElementById('b1').disabled=false}).catch(e=>{document.getElementById('info').textContent='Error: '+e.message});
+</script></body></html>
