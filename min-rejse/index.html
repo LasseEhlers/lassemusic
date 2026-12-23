@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lasse Ehlers: musik, LasseCash og 2026</title>
+<meta name="description" content="Lasse Ehlers, sanger og kryptoøkonom fra København. Musik på fire sprog, den første musikvideo og LasseCash, bygget siden 2019.">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#070a16;--panel:#0e1329;--text:#f3efe6;--dim:#a9aec8;--gold:#f5c542;--line:#2a2f57}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 85% -5%,rgba(138,92,246,.18),transparent 60%),var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+.da,.en,.sv,.pt{display:none} body.l-da .da,body.l-en .en,body.l-sv .sv,body.l-pt .pt{display:revert}
+.wrap{max-width:920px;margin:0 auto;padding:20px 22px 60px}
+.lang{display:flex;justify-content:flex-end;gap:6px;margin-bottom:18px;font-family:system-ui,sans-serif}
+.lang button{background:none;border:1px solid var(--line);color:var(--dim);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.9rem}
+.lang button.on{border-color:var(--gold);color:var(--gold)}
+h1{font-size:2.6rem;margin:.2em 0;color:var(--gold);line-height:1.15}
+h2{font-size:1.6rem;margin:2.2em 0 .6em;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:.3em}
+p{margin:.6em 0}
+.dim{color:var(--dim)}
+.hero{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center}
+.hero img{width:100%;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;text-align:center}
+.fact b{display:block;font-size:1.7rem;color:var(--gold)}
+.fact span{font-size:.9rem;color:var(--dim);font-family:system-ui,sans-serif}
+.songs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.song{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.song img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.song div{padding:10px 12px;font-size:.95rem}
+.song b{display:block}
+.video{background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:20px;display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:center}
+.video img{width:100%;border-radius:6px}
+.wide{width:100%;border-radius:8px;margin:10px 0}
+.btn{display:inline-block;margin-top:10px;padding:10px 18px;border:1px solid var(--gold);border-radius:6px;color:var(--gold);text-decoration:none;font-family:system-ui,sans-serif}
+.btn:hover{background:var(--gold);color:#111}
+a{color:var(--gold)}
+ul{padding-left:1.2em}
+li{margin:.35em 0}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:16px;color:var(--dim);font-size:.9rem;font-family:system-ui,sans-serif}
+@media(max-width:700px){.hero,.video{grid-template-columns:1fr}.facts,.songs{grid-template-columns:1fr 1fr}h1{font-size:2rem}}
+</style>
+</head>
+<body class="l-da">
+<div class="wrap">
+
+<div class="lang">
+  <button id="b-da" class="on" onclick="setLang('da')">Dansk</button>
+  <button id="b-en" onclick="setLang('en')">English</button>
+  <button id="b-sv" onclick="setLang('sv')">Svenska</button>
+  <button id="b-pt" onclick="setLang('pt')">Português</button>
+</div>
+
+<section class="hero">
+  <img src="img/lasse-ehlers-busking-copenhagen.jpg" alt="Lasse Ehlers, busking in Copenhagen">
+  <div>
+    <p class="dim"><span class="da">Kort fortalt</span><span class="en">In short</span><span class="sv">Kort sagt</span><span class="pt">Em resumo</span></p>
+    <h1><span class="da">Lasse Ehlers: sanger og kryptoøkonom</span><span class="en">Lasse Ehlers: singer and crypto economist</span><span class="sv">Lasse Ehlers: sångare och kryptoekonom</span><span class="pt">Lasse Ehlers: cantor e economista cripto</span></h1>
+    <p class="da">Jeg laver musik, spiller på gaden i København sommer og vinter og har bygget kryptovalutaen LasseCash siden 2019. Her er det vigtigste, samlet ét sted.</p>
+    <p class="en">I make music, busk in the streets of Copenhagen summer and winter, and have built the cryptocurrency LasseCash since 2019. Here is what matters most, in one place.</p><p class="sv">Jag gör musik, spelar på gatorna i Köpenhamn sommar som vinter och har byggt kryptovalutan LasseCash sedan 2019. Här är det viktigaste, samlat på ett ställe.</p><p class="pt">Eu faço música, toco nas ruas de Copenhague no verão e no inverno, e construo a criptomoeda LasseCash desde 2019. Aqui está o mais importante, num só lugar.</p>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="fact"><b>4</b><span class="da">sprog i min musik: dansk, svensk, portugisisk og engelsk</span><span class="en">languages in my music: Danish, Swedish, Portuguese and English</span><span class="sv">språk i min musik: danska, svenska, portugisiska och engelska</span><span class="pt">idiomas na minha música: dinamarquês, sueco, português e inglês</span></div>
+  <div class="fact"><b>1997</b><span class="da">iværksætter siden min første virksomhed</span><span class="en">entrepreneur since my first company</span><span class="sv">entreprenör sedan mitt första företag</span><span class="pt">empreendedor desde a minha primeira empresa</span></div>
+  <div class="fact"><b>2019</b><span class="da">grundlagde LasseCash</span><span class="en">founded LasseCash</span><span class="sv">grundade LasseCash</span><span class="pt">fundei a LasseCash</span></div>
+  <div class="fact"><b>2013</b><span class="da">aktiv i bitcoin/krypto siden april 2013</span><span class="en">active in bitcoin/crypto since April 2013</span><span class="sv">aktiv i bitcoin/krypto sedan april 2013</span><span class="pt">ativo em bitcoin/cripto desde abril de 2013</span></div>
+  <div class="fact"><b>10,000+</b><span class="da">indlæg og kommentarer med dato på kæden</span><span class="en">timestamped posts and comments on chain</span><span class="sv">inlägg och kommentarer med datum på kedjan</span><span class="pt">posts e comentários com data na blockchain</span></div>
+  <div class="fact"><b>11,000+</b><span class="da">konti med LasseCash ved optællingen i august 2026</span><span class="en">accounts holding LasseCash at the August 2026 snapshot</span><span class="sv">konton med LasseCash vid räkningen i augusti 2026</span><span class="pt">contas com LasseCash na contagem de agosto de 2026</span></div>
+</div>
+
+<h2><span class="da">Rejsen siden 1997</span><span class="en">The journey since 1997</span><span class="sv">Resan sedan 1997</span><span class="pt">A jornada desde 1997</span></h2>
+<p class="da">Jeg har været iværksætter i snart 30 år. Her er de vigtigste skridt, fra den første lille virksomhed til i dag.</p>
+<p class="en">I have been an entrepreneur for almost 30 years. Here are the main steps, from the first small company to today.</p><p class="sv">Jag har varit entreprenör i snart 30 år. Här är de viktigaste stegen, från det första lilla företaget till i dag.</p><p class="pt">Sou empreendedor há quase 30 anos. Aqui estão os passos principais, da primeira pequena empresa até hoje.</p>
+<ul class="da">
+  <li><b>1997:</b> Min første lille registrerede virksomhed, Digicraft, på Kagsåkollegiet. Det største salg var en rigtig god pc til en kunstner, jeg kendte i København, og så et par enkelte salg til andre.</li>
+  <li><b>Studieårene:</b> Strategisk Netværk i starten af studierne. Studiejob som økonom i staten, underviser i IT-økonomi på Københavns Universitet (ca. 2007) og IT-ansvarlig. Ansat som økonom hos Rigsadvokaten (2009). Cand.polit. fra Københavns Universitet (2010).</li>
+  <li><b>April 2013:</b> Jeg gik ind i bitcoin/krypto. Aktiv siden den måned.</li>
+  <li><b>2013-2015:</b> Mit første forsøg på at bygge en bitcoin-veksling i Danmark, længe før det blev almindeligt.</li>
+  <li><b>2016:</b> Jeg begyndte at skrive på blockchainen (Steem) under eget navn.</li>
+  <li><b>2017:</b> De første visitkort og T-shirts for Steem, betalt selv og delt ud på gaden.</li>
+  <li><b>2019:</b> Et stort år. Selv om jeg økonomisk stod på bar bund, skabte jeg LasseCash-tokenen på Steem Engine, bygget af holdet af programmører ledet af amerikaneren Jesse (senere Hive Engine). 1. december kom de første flyers på gaden.</li>
+  <li><b>2020:</b> LasseCash flyttede til Hive Engine. Jeg gav 1 million LASSECASH til holdet bag. Fra maj 2020 til i dag har jeg givet 592 offentlige gaver i LASSECASH til 275 forskellige mennesker, alt sammen synligt på kæden.</li>
+  <li><b>2022-2023:</b> Flyers i nattelivet, på HiveFest, Web3 Berlin og Polkadot-konferencen.</li>
+  <li><b>2025:</b> Jeg lavede min første sang færdig, Now the War Is Over, påbegyndt omkring 2004.</li>
+  <li><b>2026:</b> LasseCash blev uforanderlig på MAGI, LocalLasseCash gik i beta, ni sange på fire sprog og min første musikvideo.</li>
+</ul>
+<ul class="en">
+  <li><b>1997:</b> My first small registered company, Digicraft, at Kagsåkollegiet. The biggest sale was a really good PC to an artist I knew in Copenhagen, plus a few small sales to others.</li>
+  <li><b>Student years:</b> Strategisk Netværk early in my studies. Student jobs as an economist in government, IT economics teacher at the University of Copenhagen (around 2007) and IT manager. Hired as an economist at the Director of Public Prosecutions (2009). Cand.polit. (master's in economics) from the University of Copenhagen (2010).</li>
+  <li><b>April 2013:</b> I got into bitcoin/crypto. Active since that month.</li>
+  <li><b>2013-2015:</b> My first attempt at building a bitcoin exchange in Denmark, long before it became common.</li>
+  <li><b>2016:</b> I started writing on the blockchain (Steem) under my own name.</li>
+  <li><b>2017:</b> The first business cards and T-shirts for Steem, paid myself and handed out in the street.</li>
+  <li><b>2019:</b> A big year. Even though I was financially broke, I created the LasseCash token on Steem Engine, built by the team of developers led by the American Jesse (later Hive Engine). On 1 December the first flyers hit the street.</li>
+  <li><b>2020:</b> LasseCash moved to Hive Engine. I gave 1 million LASSECASH to the team behind it. From May 2020 until today I have given 592 public LASSECASH gifts to 275 different people, all visible on chain.</li>
+  <li><b>2022-2023:</b> Flyers in the nightlife, at HiveFest, Web3 Berlin and the Polkadot conference.</li>
+  <li><b>2025:</b> I finished my first song, Now the War Is Over, started around 2004.</li>
+  <li><b>2026:</b> LasseCash became immutable on MAGI, LocalLasseCash went into beta, nine songs in four languages and my first music video.</li>
+</ul><ul class="sv"> <li><b>1997:</b> Mitt första lilla registrerade företag, Digicraft, på Kagsåkollegiet. Den största försäljningen var en riktigt bra dator till en konstnär jag kände i Köpenhamn, och några små försäljningar till andra.</li>
+  <li><b>Studieåren:</b> Strategisk Netværk i början av studierna. Studentjobb som ekonom i staten, lärare i IT-ekonomi vid Köpenhamns universitet (ca 2007) och IT-ansvarig. Anställd som ekonom hos Riksåklagaren (2009). Cand.polit. (masterexamen i ekonomi) från Köpenhamns universitet (2010).</li>
+  <li><b>April 2013:</b> Jag gick in i bitcoin/krypto. Aktiv sedan den månaden.</li>
+  <li><b>2013-2015:</b> Mitt första försök att bygga en bitcoinväxling i Danmark, långt innan det blev vanligt.</li>
+  <li><b>2016:</b> Jag började skriva på blockkedjan (Steem) under eget namn.</li>
+  <li><b>2017:</b> De första visitkorten och T-shirtarna för Steem, betalda själv och utdelade på gatan.</li>
+  <li><b>2019:</b> Ett stort år. Trots att jag ekonomiskt stod på bar mark skapade jag LasseCash-token på Steem Engine, byggd av utvecklarteamet under ledning av amerikanen Jesse (senare Hive Engine). Den 1 december kom de första flygbladen ut på gatan.</li>
+  <li><b>2020:</b> LasseCash flyttade till Hive Engine. Jag gav 1 miljon LASSECASH till teamet bakom. Från maj 2020 till i dag har jag gett 592 offentliga gåvor i LASSECASH till 275 olika människor, allt synligt på kedjan.</li>
+  <li><b>2022-2023:</b> Flygblad i nattlivet, på HiveFest, Web3 Berlin och Polkadot-konferensen.</li>
+  <li><b>2025:</b> Jag gjorde klart min första låt, Now the War Is Over, påbörjad runt 2004.</li>
+  <li><b>2026:</b> LasseCash blev oföränderlig på MAGI, LocalLasseCash gick i beta, nio låtar på fyra språk och min första musikvideo.</li>
+</ul><ul class="pt"> <li><b>1997:</b> Minha primeira pequena empresa registrada, a Digicraft, no Kagsåkollegiet. A maior venda foi um computador muito bom para um artista que eu conhecia em Copenhague, e mais algumas pequenas vendas para outros.</li>
+  <li><b>Anos de estudo:</b> Strategisk Netværk no início dos estudos. Trabalhos de estudante como economista no governo, professor de economia de TI na Universidade de Copenhague (por volta de 2007) e responsável de TI. Contratado como economista na Procuradoria-Geral da Dinamarca (2009). Cand.polit. (mestrado em economia) pela Universidade de Copenhague (2010).</li>
+  <li><b>Abril de 2013:</b> Entrei no mundo do bitcoin/cripto. Ativo desde aquele mês.</li>
+  <li><b>2013-2015:</b> Minha primeira tentativa de criar uma casa de câmbio de bitcoin na Dinamarca, muito antes de isso ser comum.</li>
+  <li><b>2016:</b> Comecei a escrever na blockchain (Steem) com o meu próprio nome.</li>
+  <li><b>2017:</b> Os primeiros cartões de visita e camisetas para o Steem, pagos por mim e distribuídos na rua.</li>
+  <li><b>2019:</b> Um grande ano. Mesmo sem dinheiro, criei o token LasseCash na Steem Engine, construída pela equipe de programadores liderada pelo americano Jesse (depois Hive Engine). Em 1º de dezembro, os primeiros panfletos foram para a rua.</li>
+  <li><b>2020:</b> A LasseCash mudou para a Hive Engine. Dei 1 milhão de LASSECASH para a equipe por trás dela. De maio de 2020 até hoje, dei 592 presentes públicos em LASSECASH para 275 pessoas diferentes, tudo visível na blockchain.</li>
+  <li><b>2022-2023:</b> Panfletos na vida noturna, no HiveFest, no Web3 Berlin e na conferência Polkadot.</li>
+  <li><b>2025:</b> Terminei minha primeira música, Now the War Is Over, começada por volta de 2004.</li>
+  <li><b>2026:</b> A LasseCash ficou imutável na MAGI, a LocalLasseCash entrou em beta, nove músicas em quatro idiomas e meu primeiro videoclipe.</li>
+</ul>
+
+<h2><span class="da">Skrevet for evigt, siden 2016</span><span class="en">Written forever, since 2016</span><span class="sv">Skrivet för evigt, sedan 2016</span><span class="pt">Escrito para sempre, desde 2016</span></h2>
+<p class="da">Siden august 2016 har jeg skrevet mit liv, mine tanker og mine idéer om frihed på en offentlig blockchain, under mit eget navn. Over 10.000 indlæg og kommentarer, hver med dato og tidspunkt. De kan ikke slettes, ikke censureres og ikke skrives om bagefter, hverken af mig, af en virksomhed eller af en stat.</p>
+<p class="da">Konger fik deres historie skrevet af andre. Min har jeg skrevet selv, dag for dag, med de rigtige ord og de forkerte, med fejl og rettelser. Meget få mennesker har lagt så meget af deres liv og tænkning så åbent og så længe på en blockchain. Det er min arv, og den står der, også når jeg ikke gør.</p>
+<p class="en">Since August 2016 I have written my life, my thoughts and my ideas about freedom on a public blockchain, under my own name. More than 10,000 posts and comments, each with a date and time. They cannot be deleted, censored or rewritten afterwards, not by me, not by a company and not by a state.</p><p class="sv">Sedan augusti 2016 har jag skrivit mitt liv, mina tankar och mina idéer om frihet på en offentlig blockkedja, under eget namn. Över 10 000 inlägg och kommentarer, var och en med datum och tid. De kan inte raderas, censureras eller skrivas om i efterhand, varken av mig, av ett företag eller av en stat.</p><p class="pt">Desde agosto de 2016 escrevo minha vida, meus pensamentos e minhas ideias sobre liberdade numa blockchain pública, com o meu próprio nome. Mais de 10.000 posts e comentários, cada um com data e hora. Eles não podem ser apagados, censurados nem reescritos depois, nem por mim, nem por uma empresa, nem por um Estado.</p>
+<p class="en">Kings had their history written by others. I wrote mine myself, day by day, the right words and the wrong ones, mistakes and corrections. Very few people have put so much of their life and thinking so openly, and for so long, on a blockchain. It is my legacy, and it will stand there, even when I no longer do.</p><p class="sv">Kungar fick sin historia skriven av andra. Jag har skrivit min själv, dag för dag, med rätt ord och fel ord, med misstag och rättelser. Mycket få människor har lagt så mycket av sitt liv och sitt tänkande så öppet och så länge på en blockkedja. Det är mitt arv, och det står kvar, även när jag inte gör det.</p><p class="pt">Os reis tiveram sua história escrita por outros. Eu escrevi a minha eu mesmo, dia após dia, com as palavras certas e as erradas, com erros e correções. Pouquíssimas pessoas colocaram tanto da sua vida e do seu pensamento, de forma tão aberta e por tanto tempo, numa blockchain. É o meu legado, e ele vai continuar lá, mesmo quando eu não estiver mais.</p>
+
+<h2><span class="da">Ny: min første musikvideo</span><span class="en">New: my first music video</span><span class="sv">Nytt: min första musikvideo</span><span class="pt">Novo: meu primeiro videoclipe</span></h2>
+<div class="video">
+  <img src="img/stadig-ingen-jul-for-lasse.jpg" alt="Stadig ingen jul for Lasse">
+  <div>
+    <p class="da"><b>Stadig ingen jul for Lasse</b> (officiel musikvideo, 5:33). Udgivet 23. december 2026.</p>
+    <p class="en"><b>Stadig ingen jul for Lasse</b> ("Still no Christmas for Lasse", official music video, 5:33). Released 23 December 2026.</p><p class="sv"><b>Stadig ingen jul for Lasse</b> ("Fortfarande ingen jul för Lasse", officiell musikvideo, 5:33). Släppt 23 december 2026.</p><p class="pt"><b>Stadig ingen jul for Lasse</b> ("Ainda sem Natal para o Lasse", videoclipe oficial, 5:33). Lançado em 23 de dezembro de 2026.</p>
+    <p class="da">Min første sang på dansk, og min første musikvideo nogensinde. Den handler om at være alene juleaften og håbet om en dag at få en plads ved bordet.</p>
+    <p class="en">My first song in Danish, and my first music video ever. It is about being alone on Christmas Eve and the hope of one day having a place at the table.</p><p class="sv">Min första låt på danska och min första musikvideo någonsin. Den handlar om att vara ensam på julafton och hoppet om att en dag få en plats vid bordet.</p><p class="pt">Minha primeira música em dinamarquês e meu primeiro videoclipe. Fala de estar sozinho na véspera de Natal e da esperança de um dia ter um lugar à mesa.</p>
+    <a class="btn" href="https://lassemusic.com/stadig-video/"><span class="da">Se musikvideoen</span><span class="en">Watch the music video</span><span class="sv">Se musikvideon</span><span class="pt">Assista ao videoclipe</span></a>
+  </div>
+</div>
+
+<h2><span class="da">Musikken</span><span class="en">The music</span><span class="sv">Musiken</span><span class="pt">A música</span></h2>
+<p class="da">I 2026 har jeg udgivet ni sange. Jeg skriver teksterne ud fra mit eget liv og laver musikken sammen med AI, nogle gange ud fra min egen guitar og stemme. Alle sange kan høres gratis på lassemusic.com, med tekst og guitarakkorder.</p>
+<p class="en">In 2026 I released nine songs. I write the lyrics from my own life and make the music together with AI, sometimes starting from my own guitar and voice. Every song is free to hear on lassemusic.com, with lyrics and guitar chords.</p><p class="sv">Under 2026 har jag släppt nio låtar. Jag skriver texterna utifrån mitt eget liv och gör musiken tillsammans med AI, ibland utifrån min egen gitarr och röst. Alla låtar kan lyssnas på gratis på lassemusic.com, med text och gitarrackord.</p><p class="pt">Em 2026 lancei nove músicas. Escrevo as letras a partir da minha própria vida e faço a música junto com IA, às vezes a partir do meu próprio violão e da minha voz. Todas as músicas podem ser ouvidas de graça em lassemusic.com, com letra e cifras.</p>
+<div class="songs">
+  <div class="song"><img src="img/jul-over-sundet.jpg" alt=""><div><b>Jul över sundet</b><span class="da">Min første sang på svensk. Malmø, min søn og at finde hjem på den anden side af vandet.</span><span class="en">My first song in Swedish. Malmö, my son, and finding home on the other side of the water.</span><span class="sv">Min första låt på svenska. Malmö, min son och att hitta hem på andra sidan vattnet.</span><span class="pt">Minha primeira música em sueco. Malmö, meu filho e encontrar um lar do outro lado da água.</span></div></div>
+  <div class="song"><img src="img/o-brasil-no-meu-coracao.jpg" alt=""><div><b>O Brasil no meu coração</b><span class="da">Min første sang på brasiliansk portugisisk. En jul, jeg kun har drømt om.</span><span class="en">My first song in Brazilian Portuguese. A Christmas I have only dreamed of.</span><span class="sv">Min första låt på brasiliansk portugisiska. En jul jag bara har drömt om.</span><span class="pt">Minha primeira música em português do Brasil. Um Natal com que eu só sonhei.</span></div></div>
+  <div class="song"><img src="img/bring-me-home-for-christmas.jpg" alt=""><div><b>Bring Me Home for Christmas</b><span class="da">En julesang om at komme hjem.</span><span class="en">A Christmas song about coming home.</span><span class="sv">En jullåt om att komma hem.</span><span class="pt">Uma música de Natal sobre voltar para casa.</span></div></div>
+  <div class="song"><img src="img/billy-blue.jpg" alt=""><div><b>Billy Blue</b><span class="da">Om penge, der trykkes ud af den blå luft, og om at bryde fri.</span><span class="en">About money printed from thin air, and breaking free.</span><span class="sv">Om pengar som trycks ur tomma luften, och om att bryta sig fri.</span><span class="pt">Sobre dinheiro impresso do nada, e sobre se libertar.</span></div></div>
+  <div class="song"><img src="img/jump-off-the-chair.jpg" alt=""><div><b>Jump Off the Chair</b><span class="da">Mit nytårsnummer, som jeg har spillet på gaden hele december.</span><span class="en">My New Year song, played in the streets all December.</span><span class="sv">Min nyårslåt, som jag har spelat på gatan hela december.</span><span class="pt">Minha música de Ano Novo, tocada nas ruas durante todo o mês de dezembro.</span></div></div>
+  <div class="song"><img src="img/stadig-ingen-jul-for-lasse.jpg" alt=""><div><b>Stadig ingen jul for Lasse</b><span class="da">Også i en rock-punk-bossa-version med saxofon og violin.</span><span class="en">Also in a rock-punk-bossa version with saxophone and violin.</span><span class="sv">Också i en rock-punk-bossa-version med saxofon och fiol.</span><span class="pt">Também numa versão rock-punk-bossa com saxofone e violino.</span></div></div>
+</div>
+<a class="btn" href="https://lassemusic.com"><span class="da">Hør alle sangene på lassemusic.com</span><span class="en">Hear all the songs on lassemusic.com</span><span class="sv">Lyssna på alla låtar på lassemusic.com</span><span class="pt">Ouça todas as músicas em lassemusic.com</span></a>
+
+<h2>LasseCash</h2>
+<img class="wide" src="img/lassecash-builders-cover.jpg" alt="The builders behind LasseCash">
+<p class="da">LasseCash er en kryptovaluta og et socialt netværk, som jeg startede i 2019. Man skriver indlæg, får belønninger og kan handle med hinanden, uden en bank eller en stat i midten. Det hele ligger på en offentlig blockchain, så alt kan efterprøves.</p>
+<p class="en">LasseCash is a cryptocurrency and social network I started in 2019. People write posts, earn rewards and trade with each other, with no bank or state in the middle. It all lives on a public blockchain, so everything can be checked.</p><p class="sv">LasseCash är en kryptovaluta och ett socialt nätverk som jag startade 2019. Man skriver inlägg, får belöningar och kan handla med varandra, utan en bank eller en stat i mitten. Allt ligger på en offentlig blockkedja, så allt kan kontrolleras.</p><p class="pt">A LasseCash é uma criptomoeda e uma rede social que comecei em 2019. As pessoas escrevem posts, ganham recompensas e negociam entre si, sem banco nem Estado no meio. Tudo fica numa blockchain pública, então tudo pode ser verificado.</p>
+<ul class="da">
+  <li><b>Bygget af mange.</b> Jeg har selv kodet de nye smart contracts med AI, men LasseCash står på et fundament fra 15-20 direkte udviklere og 100-200 kerneudviklere bag Steem og Hive. Jeg har takket dem alle ved navn i et indlæg på kæden.</li>
+  <li><b>Kan ikke lukkes af mig.</b> Kontrakten på MAGI er låst uden admin-nøgler, så projektet kan leve videre, også uafhængigt af mig.</li>
+  <li><b>LocalLasseCash (beta).</b> Folk kan købe og sælge LASSECASH direkte med hinanden for kontanter, i store dele af verden.</li>
+  <li><b>Filosofien.</b> "The Free Market Lexicon" samler de begreber, jeg har skrevet om siden 2017: frivillighed, ejendomsret og at stå ved sine handlinger.</li>
+</ul>
+<ul class="en">
+  <li><b>Built by many.</b> I coded the new smart contracts myself with AI, but LasseCash stands on a foundation from 15-20 direct developers and 100-200 core developers behind Steem and Hive. I thanked them all by name in a post on chain.</li>
+  <li><b>I can't shut it down.</b> The contract on MAGI is locked with no admin keys, so the project can live on, even without me.</li>
+  <li><b>LocalLasseCash (beta).</b> People can buy and sell LASSECASH directly with each other for cash, in much of the world.</li>
+  <li><b>The philosophy.</b> "The Free Market Lexicon" collects the terms I have written about since 2017: voluntary exchange, property rights and standing by your actions.</li>
+</ul><ul class="sv"> <li><b>Byggt av många.</b> Jag har själv kodat de nya smarta kontrakten med AI, men LasseCash står på en grund från 15-20 direkta utvecklare och 100-200 kärnutvecklare bakom Steem och Hive. Jag har tackat dem alla vid namn i ett inlägg på kedjan.</li>
+  <li><b>Jag kan inte stänga det.</b> Kontraktet på MAGI är låst utan adminnycklar, så projektet kan leva vidare, även utan mig.</li>
+  <li><b>LocalLasseCash (beta).</b> Människor kan köpa och sälja LASSECASH direkt med varandra för kontanter, i stora delar av världen.</li>
+  <li><b>Filosofin.</b> "The Free Market Lexicon" samlar de begrepp jag har skrivit om sedan 2017: frivillighet, äganderätt och att stå för sina handlingar.</li>
+</ul><ul class="pt"> <li><b>Construída por muitos.</b> Eu mesmo programei os novos contratos inteligentes com IA, mas a LasseCash se apoia numa base de 15-20 programadores diretos e 100-200 programadores principais por trás do Steem e do Hive. Agradeci a todos pelo nome num post na blockchain.</li>
+  <li><b>Eu não consigo desligá-la.</b> O contrato na MAGI está trancado, sem chaves de administrador, então o projeto pode continuar vivo, mesmo sem mim.</li>
+  <li><b>LocalLasseCash (beta).</b> As pessoas podem comprar e vender LASSECASH diretamente umas com as outras por dinheiro vivo, em grande parte do mundo.</li>
+  <li><b>A filosofia.</b> "The Free Market Lexicon" reúne os conceitos sobre os quais escrevo desde 2017: troca voluntária, direito de propriedade e assumir os próprios atos.</li>
+</ul>
+<a class="btn" href="https://www.lassecash.com/@lasseehlers/the-builders-behind-lassecash"><span class="da">Læs om folkene bag (engelsk)</span><span class="en">Read about the builders</span><span class="sv">Läs om människorna bakom (engelska)</span><span class="pt">Leia sobre as pessoas por trás (inglês)</span></a>
+
+<h2><span class="da">Filosofien: begreber, jeg har skabt</span><span class="en">The philosophy: terms I coined</span><span class="sv">Filosofin: begrepp jag har skapat</span><span class="pt">A filosofia: conceitos que eu criei</span></h2>
+<p class="da">Siden 2017 har jeg skrevet mine egne begreber om penge, frihed og familie på blockchainen. I 2026 byggede jeg dem om til én samling, "The Free Market Lexicon", ud fra fire ting, jeg lever efter: det frie marked (anarkokapitalisme), stoicisme, kristendom og Talebs "skin in the game". De samles i én regel:</p>
+<p class="en">Since 2017 I have written my own terms about money, freedom and family on the blockchain. In 2026 I rebuilt them into one collection, "The Free Market Lexicon", from four things I live by: the free market (anarcho-capitalism), Stoicism, Christianity and Taleb's "skin in the game". They come together in one rule:</p><p class="sv">Sedan 2017 har jag skrivit mina egna begrepp om pengar, frihet och familj på blockkedjan. Under 2026 byggde jag om dem till en samling, "The Free Market Lexicon", utifrån fyra saker jag lever efter: den fria marknaden (anarkokapitalism), stoicism, kristendom och Talebs "skin in the game". De samlas i en regel:</p><p class="pt">Desde 2017 escrevo meus próprios conceitos sobre dinheiro, liberdade e família na blockchain. Em 2026 reuni todos numa coleção, "The Free Market Lexicon", a partir de quatro coisas que guiam minha vida: o livre mercado (anarcocapitalismo), o estoicismo, o cristianismo e o "skin in the game" de Taleb. Elas se juntam numa só regra:</p>
+<p style="font-size:1.25rem;color:var(--gold);text-align:center;margin:18px 0"><span class="da">Navngiv handlingen. Nægt at samarbejde. Bevar din karakter.</span><span class="en">Name the act. Refuse to cooperate. Keep your character.</span><span class="sv">Namnge handlingen. Vägra samarbeta. Behåll din karaktär.</span><span class="pt">Nomeie o ato. Recuse-se a cooperar. Mantenha o seu caráter.</span></p>
+<ul class="da">
+  <li><b>Fiat-minimalisme:</b> brug kun statens penge til det, man skal for at overleve: husleje, mad og det basale. Tjen, spar og byg i frie markedspenge.</li>
+  <li><b>Cantillon-skalaen og "fiat monster":</b> de, der får de nye penge først, vinder. De, der får dem sidst, arbejderen og spareren, betaler. Jo mere man tjener i frie markeder, jo friere er man.</li>
+  <li><b>Real life hero:</b> en mand, der skaber værdi i frie markeder, tager konsekvensen af sine valg og bevarer sin karakter, også når det koster.</li>
+  <li><b>Hero child:</b> et barn, der vokser op med begge sine forældre i frihed, lærer at tænke selv, skelne sandhed fra propaganda og skabe værdi tidligt.</li>
+</ul>
+<ul class="en">
+  <li><b>Fiat minimalism:</b> use state money only for what survival requires: rent, food, the basics. Earn, save and build in free-market money.</li>
+  <li><b>The Cantillon scale and "fiat monster":</b> those who get new money first win. Those who get it last, the worker and the saver, pay. The more you earn in free markets, the freer you are.</li>
+  <li><b>Real life hero:</b> a man who creates value in free markets, takes the consequences of his choices and keeps his character, even when it costs.</li>
+  <li><b>Hero child:</b> a child raised by both its parents in freedom, taught to think for itself, tell truth from propaganda and create value early.</li>
+</ul><ul class="sv"> <li><b>Fiatminimalism:</b> använd statens pengar bara till det man behöver för att överleva: hyra, mat och det grundläggande. Tjäna, spara och bygg i fria marknadspengar.</li>
+  <li><b>Cantillon-skalan och "fiat monster":</b> de som får de nya pengarna först vinner. De som får dem sist, arbetaren och spararen, betalar. Ju mer man tjänar på fria marknader, desto friare är man.</li>
+  <li><b>Real life hero:</b> en man som skapar värde på fria marknader, tar konsekvenserna av sina val och behåller sin karaktär, även när det kostar.</li>
+  <li><b>Hero child:</b> ett barn som växer upp med båda sina föräldrar i frihet, lär sig tänka själv, skilja sanning från propaganda och skapa värde tidigt.</li>
+</ul><ul class="pt"> <li><b>Minimalismo fiat:</b> use o dinheiro do Estado só para o que a sobrevivência exige: aluguel, comida, o básico. Ganhe, poupe e construa em dinheiro de livre mercado.</li>
+  <li><b>A escala de Cantillon e o "fiat monster":</b> quem recebe o dinheiro novo primeiro ganha. Quem recebe por último, o trabalhador e quem poupa, paga. Quanto mais você ganha em mercados livres, mais livre você é.</li>
+  <li><b>Real life hero:</b> um homem que cria valor em mercados livres, assume as consequências das suas escolhas e mantém o seu caráter, mesmo quando custa caro.</li>
+  <li><b>Hero child:</b> uma criança criada pelo pai e pela mãe em liberdade, que aprende a pensar por si mesma, a distinguir verdade de propaganda e a criar valor desde cedo.</li>
+</ul>
+<a class="btn" href="https://www.lassecash.com/@lasseehlers/the-free-market-lexicon"><span class="da">Læs hele The Free Market Lexicon (engelsk)</span><span class="en">Read The Free Market Lexicon</span><span class="sv">Läs hela The Free Market Lexicon (engelska)</span><span class="pt">Leia o The Free Market Lexicon completo (inglês)</span></a>
+
+<h2><span class="da">På gaden</span><span class="en">In the street</span><span class="sv">På gatan</span><span class="pt">Na rua</span></h2>
+<p class="da">Jeg spiller i Københavns gader, i regn, frost og sne. I december har jeg spillet mine nye sange i Fiolstræde og delt flyers ud. Klip fra gaden ligger på YouTube og X.</p>
+<p class="en">I busk in the streets of Copenhagen, in rain, frost and snow. In December I played my new songs in Fiolstræde and handed out flyers. Street clips are on YouTube and X.</p><p class="sv">Jag spelar på Köpenhamns gator, i regn, frost och snö. I december har jag spelat mina nya låtar i Fiolstræde och delat ut flygblad. Klipp från gatan finns på YouTube och X.</p><p class="pt">Toco nas ruas de Copenhague, na chuva, na geada e na neve. Em dezembro toquei minhas músicas novas na Fiolstræde e distribuí panfletos. Vídeos da rua estão no YouTube e no X.</p>
+
+<h2><span class="da">Flyers, år efter år</span><span class="en">Flyers, year after year</span><span class="sv">Flygblad, år efter år</span><span class="pt">Panfletos, ano após ano</span></h2>
+<p class="da">Jeg har lavet guerilla-marketing med flyers i hånden i næsten ti år: først for Steem, som jeg var med på fra 2016, og siden for LasseCash fra den første flyer i 2019. Jeg har designet dem selv, fået dem trykt og delt dem ud på gaden, i butikker og til folk, jeg møder. I 2026 kom flyers for min musik til. Det er det stille arbejde, som ingen ser på en skærm, men som har bygget det hele, én samtale ad gangen.</p>
+<p class="en">I have done guerrilla marketing with flyers in hand for almost ten years: first for Steem, which I joined in 2016, and then for LasseCash from the first flyer in 2019. I designed them myself, had them printed and handed them out in the street, in shops and to people I meet. In 2026 flyers for my music were added. It is the quiet work nobody sees on a screen, but it built everything, one conversation at a time.</p><p class="sv">Jag har gjort gerillamarknadsföring med flygblad i handen i snart tio år: först för Steem, som jag var med i från 2016, och sedan för LasseCash från det första flygbladet 2019. Jag har designat dem själv, fått dem tryckta och delat ut dem på gatan, i butiker och till människor jag möter. Under 2026 kom flygblad för min musik till. Det är det tysta arbetet som ingen ser på en skärm, men som har byggt allt, ett samtal i taget.</p><p class="pt">Faço marketing de guerrilha com panfletos na mão há quase dez anos: primeiro para o Steem, onde entrei em 2016, e depois para a LasseCash, desde o primeiro panfleto em 2019. Eu mesmo os desenhei, mandei imprimir e distribuí na rua, em lojas e para as pessoas que encontro. Em 2026 vieram também panfletos da minha música. É o trabalho silencioso que ninguém vê numa tela, mas que construiu tudo, uma conversa de cada vez.</p>
+<ul class="da">
+  <li><b>6. marts 2017:</b> 250 visitkort med "steemit.com/@lasseehlers", plus kasketter og en polo med Steem-logoet. Mine første, hjemmelavede tryksager, delt ud på gaden i København.</li>
+  <li><b>August 2018:</b> nye visitkort, flyers og T-shirts med samme design.</li>
+  <li><b>1. december 2019:</b> de første LasseCash-flyers ("Lasse's Angels") ud på gaderne i København.</li>
+  <li><b>2020:</b> kasser fulde af flyers: idé fra Danmark, design fra Venezuela, trykt i USA.</li>
+  <li><b>2021:</b> flyers for Hive og en ny LasseCash-flyer.</li>
+  <li><b>2022:</b> flyers i nattelivet og på HiveFest.</li>
+  <li><b>2023:</b> flyers på bordene til Web3 Berlin og Polkadot-konferencen.</li>
+  <li><b>2024-2025:</b> en ny flyer, Sverige og Venedig, og flyers sammen med 100-kronesedler på gaden.</li>
+  <li><b>December 2026:</b> flyers for min musik i Fiolstræde.</li>
+</ul>
+<ul class="en">
+  <li><b>6 March 2017:</b> 250 business cards with "steemit.com/@lasseehlers", plus caps and a polo with the Steem logo. My first home-made print, handed out in the streets of Copenhagen.</li>
+  <li><b>August 2018:</b> new business cards, flyers and T-shirts in one design.</li>
+  <li><b>1 December 2019:</b> the first LasseCash flyers ("Lasse's Angels") out in the streets of Copenhagen.</li>
+  <li><b>2020:</b> boxes full of flyers: idea from Denmark, design from Venezuela, printed in the US.</li>
+  <li><b>2021:</b> flyers for Hive and a new LasseCash flyer.</li>
+  <li><b>2022:</b> flyers in the nightlife and at HiveFest.</li>
+  <li><b>2023:</b> flyers on the tables at Web3 Berlin and the Polkadot conference.</li>
+  <li><b>2024-2025:</b> a new flyer, Sweden and Venice, and flyers handed out with 100 DKK notes in the street.</li>
+  <li><b>December 2026:</b> flyers for my music in Fiolstræde.</li>
+</ul><ul class="sv"> <li><b>6 mars 2017:</b> 250 visitkort med "steemit.com/@lasseehlers", plus kepsar och en pikétröja med Steem-logon. Mitt första egna tryck, utdelat på Köpenhamns gator.</li>
+  <li><b>Augusti 2018:</b> nya visitkort, flygblad och T-shirtar i samma design.</li>
+  <li><b>1 december 2019:</b> de första LasseCash-flygbladen ("Lasse's Angels") ute på Köpenhamns gator.</li>
+  <li><b>2020:</b> lådor fulla med flygblad: idé från Danmark, design från Venezuela, tryckt i USA.</li>
+  <li><b>2021:</b> flygblad för Hive och ett nytt LasseCash-flygblad.</li>
+  <li><b>2022:</b> flygblad i nattlivet och på HiveFest.</li>
+  <li><b>2023:</b> flygblad på borden på Web3 Berlin och Polkadot-konferensen.</li>
+  <li><b>2024-2025:</b> ett nytt flygblad, Sverige och Venedig, och flygblad tillsammans med 100-kronorssedlar på gatan.</li>
+  <li><b>December 2026:</b> flygblad för min musik i Fiolstræde.</li>
+</ul><ul class="pt"> <li><b>6 de março de 2017:</b> 250 cartões de visita com "steemit.com/@lasseehlers", mais bonés e uma camisa polo com o logo do Steem. Meu primeiro material impresso, distribuído nas ruas de Copenhague.</li>
+  <li><b>Agosto de 2018:</b> novos cartões de visita, panfletos e camisetas com o mesmo design.</li>
+  <li><b>1º de dezembro de 2019:</b> os primeiros panfletos da LasseCash ("Lasse's Angels") nas ruas de Copenhague.</li>
+  <li><b>2020:</b> caixas cheias de panfletos: ideia da Dinamarca, design da Venezuela, impressos nos EUA.</li>
+  <li><b>2021:</b> panfletos para o Hive e um novo panfleto da LasseCash.</li>
+  <li><b>2022:</b> panfletos na vida noturna e no HiveFest.</li>
+  <li><b>2023:</b> panfletos nas mesas do Web3 Berlin e da conferência Polkadot.</li>
+  <li><b>2024-2025:</b> um novo panfleto, Suécia e Veneza, e panfletos entregues com notas de 100 coroas na rua.</li>
+  <li><b>Dezembro de 2026:</b> panfletos da minha música na Fiolstræde.</li>
+</ul>
+<p class="da"><b>Alene fra Vistaprint, 2017-2026:</b> omkring 9.500 flyers, 1.250 visitkort, T-shirts, krus og skilte til gaden, for cirka 8.600 kr af egen lomme. Flyerne fra 2019-2020 blev trykt et andet sted og kommer oveni.</p>
+<p class="en"><b>From Vistaprint alone, 2017-2026:</b> about 9,500 flyers, 1,250 business cards, T-shirts, mugs and street signs, for about 8,600 DKK out of my own pocket. The 2019-2020 flyers were printed elsewhere and come on top.</p><p class="sv"><b>Bara från Vistaprint, 2017-2026:</b> cirka 9 500 flygblad, 1 250 visitkort, T-shirtar, muggar och gatuskyltar, för cirka 8 600 danska kronor ur egen ficka. Flygbladen från 2019-2020 trycktes någon annanstans och kommer till.</p><p class="pt"><b>Só na Vistaprint, 2017-2026:</b> cerca de 9.500 panfletos, 1.250 cartões de visita, camisetas, canecas e placas de rua, por cerca de 8.600 coroas dinamarquesas do meu próprio bolso. Os panfletos de 2019-2020 foram impressos em outro lugar e não estão incluídos.</p>
+<img src="img/steem-2017-vistaprint.jpg" alt="Steem business card and polo, March 2017" style="max-width:420px;width:100%;border-radius:6px;margin:10px 0">
+<p class="dim"><span class="da">Billedet: visitkortet og poloen fra marts 2017.</span><span class="en">Pictured: the business card and polo from March 2017.</span><span class="sv">På bilden: visitkortet och pikétröjan från mars 2017.</span><span class="pt">Na foto: o cartão de visita e a camisa polo de março de 2017.</span></p>
+<p class="dim"><span class="da">Alt sammen dokumenteret med dato i mine indlæg på blockchainen.</span><span class="en">All of it documented with dates in my posts on the blockchain.</span><span class="sv">Allt dokumenterat med datum i mina inlägg på blockkedjan.</span><span class="pt">Tudo documentado com datas nos meus posts na blockchain.</span></p>
+
+<h2><span class="da">Mere</span><span class="en">More</span><span class="sv">Mer</span><span class="pt">Mais</span></h2>
+<ul>
+  <li><span class="da">Om mig (engelsk):</span><span class="en">About me:</span><span class="sv">Om mig (engelska):</span><span class="pt">Sobre mim (inglês):</span> <a href="https://lasseehlers.com">lasseehlers.com</a></li>
+  <li><span class="da">Musik:</span><span class="en">Music:</span><span class="sv">Musik:</span><span class="pt">Música:</span> <a href="https://lassemusic.com">lassemusic.com</a></li>
+  <li>LasseCash: <a href="https://www.lassecash.com">lassecash.com</a></li>
+</ul>
+
+<h2><span class="da">Hvor jeg står i dag</span><span class="en">Where I stand today</span><span class="sv">Där jag står i dag</span><span class="pt">Onde estou hoje</span></h2>
+<p class="da">efter mange års modstand, perioder uden penge og projekter, der ikke lykkedes, har jeg ikke givet op. I dag står jeg som sanger og kryptoøkonom, med musik på fire sprog, en kryptovaluta, der lever på blockchainen uden at kunne lukkes, og ti års arbejde, der kan efterprøves med dato. Jeg tror stadig på det, jeg bygger, og jeg er kun lige begyndt.</p>
+<p class="en">After many years of resistance, periods without money and projects that failed, I have not given up. Today I stand as a singer and crypto economist, with music in four languages, a cryptocurrency that lives on the blockchain and cannot be shut down, and ten years of work that can be checked by date. I still believe in what I am building, and I have only just begun.</p><p class="sv">Efter många års motstånd, perioder utan pengar och projekt som inte lyckades har jag inte gett upp. I dag står jag som sångare och kryptoekonom, med musik på fyra språk, en kryptovaluta som lever på blockkedjan och inte kan stängas, och tio års arbete som kan kontrolleras med datum. Jag tror fortfarande på det jag bygger, och jag har bara börjat.</p><p class="pt">Depois de muitos anos de resistência, períodos sem dinheiro e projetos que não deram certo, eu não desisti. Hoje sou cantor e economista cripto, com música em quatro idiomas, uma criptomoeda que vive na blockchain e não pode ser desligada, e dez anos de trabalho que podem ser verificados por data. Ainda acredito no que estou construindo, e estou só começando.</p>
+
+<footer>© Lasse Ehlers, <span class="da">København, december 2026.</span><span class="en">Copenhagen, December 2026.</span><span class="sv">Köpenhamn, december 2026.</span><span class="pt">Copenhague, dezembro de 2026.</span></footer>
+</div>
+<script>
+function setLang(l){document.body.className='l-'+l;document.documentElement.lang=(l==='pt'?'pt-BR':l);
+['da','en','sv','pt'].forEach(function(x){document.getElementById('b-'+x).classList.toggle('on',x===l);});}
+var q=new URLSearchParams(location.search).get('lang');if(['da','en','sv','pt'].indexOf(q)>=0)setLang(q);
+</script>
+</body>
+</html>
