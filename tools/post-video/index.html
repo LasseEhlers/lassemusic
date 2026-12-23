@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Post the music video · Lasse Music tools</title>
+<style>
+body{background:#0b0d10;color:#e8e8e8;font:16px system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 16px}
+h1{font-size:1.2rem}button{background:#e9b949;color:#111;border:0;border-radius:8px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;margin:6px 8px 6px 0}
+button:disabled{opacity:.35;cursor:default}code,pre{background:#15181d;border-radius:6px;padding:2px 6px;word-break:break-all}pre{padding:10px;white-space:pre-wrap;max-height:520px;overflow:auto;font-size:.8rem}
+#log div{margin:4px 0}.ok{color:#7ddc8a}.bad{color:#ff8a7a}a{color:#e9b949}
+</style></head><body>
+<h1>New Hive post: the music video</h1>
+<p>Title: <b id="tt"></b><br>Link: <code id="pl"></code><br>Tags: <code id="tg"></code></p>
+<div id="info">Checking the chain…</div>
+<pre id="bd"></pre>
+<p><button id="b1" disabled>Sign and publish in Keychain</button></p>
+<div id="log"></div>
+<script>
+const A='lasseehlers',P="stadig-music-video",T="Stadig ingen jul for Lasse: the official music video",B="[![Stadig ingen jul for Lasse, the official music video](https://lassemusic.com/stadig-video/og.jpg)](https://lassemusic.com/stadig-video/)\n\n**Watch the full music video free: https://lassemusic.com/stadig-video/**\n\nMy first song in Danish, Stadig ingen jul for Lasse (\"Still no Christmas for Lasse\"), now has an official music video, just in time for Christmas.\n\nThe song is true, and so is the story in the video: Christmas Eve alone in Copenhagen, many years of work, and the hope that one day there will be a place at the table.\n\nThe video was made with AI video tools, built from my own story. It is free to watch on my site, with no ads and no algorithm in between.\n\n**About the video: \"90 hours\"**\nThe fast job montage around 1:39 squeezes many years of work into a few seconds: studies, ordinary jobs with regular hours, long nights and weekends behind the wheel of a taxi, and years as an entrepreneur where most attempts failed. The bunkers and LasseCash are the ones that lasted. Alongside it all: writing, rehearsing and making music. The man in the pictures changes shape between scenes because those years changed me too. They were hard years, and I didn't want to make them look prettier than they were.\n\n---\n\nThe song, lyrics and chords: https://lassecash.com/@lasseehlers/stadig-ingen-jul-for-lasse-lyrics-chords\nAll my songs, free: https://lassemusic.com\n\nMerry Christmas to you and your family.\n\nLasse Ehlers\n\n**P.S.** Wondering what *\"ingen tvang og ingen stat\"* (no force and no state) means? Larken Rose's video **\"What Anarchy Isn't\"** is one of the best explanations of ancap for normal people I have seen, so I take the chance to share it. I don't agree with Larken about everything, but this video is really good, and a big thanks to the woman who presents it so well on camera, his girlfriend at the time:\nhttps://www.youtube.com/watch?v=xMoPBDz5ycA",M={"app": "lassecash/2.0", "format": "markdown", "tags": ["lassecash", "danish", "musicvideo", "music", "christmas", "aimusic", "family", "freedom", "ancap", "copenhagen"], "description": "The official music video for Stadig ingen jul for Lasse, my first song in Danish. Free to watch on lassemusic.com.", "canonical_url": "https://lassecash.com/@lasseehlers/stadig-music-video", "image": ["https://lassemusic.com/stadig-video/og.jpg"], "links": ["https://lassemusic.com/stadig-video/"]};
+const NODES=['https://api.hive.blog','https://api.deathwing.me','https://hive-api.arcange.eu'];
+document.getElementById('tt').textContent=T;document.getElementById('pl').textContent='lassecash.com/@'+A+'/'+P;document.getElementById('tg').textContent=M.tags.join(' ');document.getElementById('bd').textContent=B;
+function log(m,c){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+'  '+m;if(c)d.className=c;document.getElementById('log').appendChild(d)}
+async function rpc(method,params){for(const n of NODES){try{const r=await fetch(n,{method:'POST',body:JSON.stringify({jsonrpc:'2.0',method,params,id:1})});const j=await r.json();if(j.result)return j.result}catch(e){}}throw new Error('no node answered')}
+const live='<a href="https://lassecash.com/@'+A+'/'+P+'" target="_blank">open it on lassecash.com</a>';
+rpc('condenser_api.get_content',[A,P]).then(c=>{
+  if(c&&c.body){document.getElementById('info').innerHTML='<span class="ok">Already published.</span> '+live;return}
+  document.getElementById('info').textContent='Not posted yet. Read the text below, then sign.';document.getElementById('b1').disabled=false}).catch(e=>{document.getElementById('info').textContent='Error: '+e.message});
+document.getElementById('b1').onclick=()=>{
+  if(!window.hive_keychain){log('Hive Keychain not found in this browser','bad');return}
+  document.getElementById('b1').disabled=true;
+  hive_keychain.requestPost(A,T,B,'lassecash','',JSON.stringify(M),P,'',r=>{
+    if(r&&r.success){log('Signed and sent ✔','ok');setTimeout(async()=>{const c=await rpc('condenser_api.get_content',[A,P]);
+      if(c&&c.body){const d=document.createElement('div');d.className='ok';d.innerHTML='Live on chain ✔ '+live;document.getElementById('log').appendChild(d)}else log('Not visible yet, reload in a minute','bad')},6000)}
+    else{log('FAILED: '+(r&&(r.message||r.error)||'unknown'),'bad');document.getElementById('b1').disabled=false}})}
+</script></body></html>
