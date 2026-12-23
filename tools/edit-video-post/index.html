@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Edit the music video post · Lasse Music tools</title>
+<style>
+body{background:#0b0d10;color:#e8e8e8;font:16px system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 16px}
+h1{font-size:1.2rem}button{background:#e9b949;color:#111;border:0;border-radius:8px;padding:12px 18px;font-weight:700;font-size:1rem;cursor:pointer;margin:6px 8px 6px 0}
+button:disabled{opacity:.35;cursor:default}code,pre{background:#15181d;border-radius:6px;padding:2px 6px;word-break:break-all}pre{padding:10px;white-space:pre-wrap;font-size:.8rem}
+.ok{color:#7ddc8a}.bad{color:#ff8a7a}#log div{margin:4px 0}del{color:#ff8a7a}ins{color:#7ddc8a;text-decoration:none}
+</style></head><body>
+<h1>Edit: the music video post</h1>
+<p>Post: <code>lassecash.com/@lasseehlers/stadig-music-video</code></p>
+<div id="info">Loading the post from the chain…</div>
+<h3>Change 1: the Larken video becomes a text link (no big player)</h3>
+<pre id="c1"></pre>
+<h3>Change 2: add the tag "blockchain"</h3>
+<pre id="c2"></pre>
+<p><small>Only these two things change. It is a normal Hive edit (one Keychain approval, posting key). The LasseCash deep registration stays as it is.</small></p>
+<p><button id="b1" disabled>Sign the edit in Keychain</button></p>
+<div id="log"></div>
+<script>
+const A='lasseehlers',P='stadig-music-video';
+const OLDL="his girlfriend at the time:\nhttps://www.youtube.com/watch?v=xMoPBDz5ycA";
+const NEWL="his girlfriend at the time: [watch \"What Anarchy Isn't\" here](https://lassemusic.com/go/what-anarchy-isnt/)";
+const NODES=['https://api.hive.blog','https://api.deathwing.me','https://hive-api.arcange.eu'];
+let orig=null,nb=null,nm=null;
+function log(m,c){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+'  '+m;if(c)d.className=c;document.getElementById('log').appendChild(d)}
+async function rpc(method,params){for(const n of NODES){try{const r=await fetch(n,{method:'POST',body:JSON.stringify({jsonrpc:'2.0',method,params,id:1}),signal:AbortSignal.timeout(6000)});const j=await r.json();if(j.result)return j.result}catch(e){}}throw new Error('no node answered')}
+rpc('condenser_api.get_content',[A,P]).then(c=>{
+  orig=c;const m=JSON.parse(c.json_metadata||'{}');
+  if(!c.body.includes(OLDL)&&c.body.includes(NEWL)&&(m.tags||[]).includes('blockchain')){document.getElementById('info').innerHTML='<span class="ok">Already edited. Nothing to do.</span>';return}
+  if(c.body.split(OLDL).length!==2){document.getElementById('info').innerHTML='<span class="bad">The Larken line was not found exactly once. Tell Claude.</span>';return}
+  nb=c.body.replace(OLDL,NEWL);
+  m.tags=(m.tags||[]).filter(t=>t!=='blockchain').concat(['blockchain']);nm=JSON.stringify(m);
+  document.getElementById('info').innerHTML='Loaded: <b></b> <small>(last edit '+c.last_update+' UTC)</small>';document.querySelector('#info b').textContent=c.title;
+  document.getElementById('c1').innerHTML='';const p1=document.getElementById('c1');
+  const d=document.createElement('del');d.textContent=OLDL;const i=document.createElement('ins');i.textContent=NEWL;p1.append('Before:\n',d,'\n\nAfter:\n',i);
+  document.getElementById('c2').textContent=m.tags.join(' ');
+  document.getElementById('b1').disabled=false}).catch(e=>{document.getElementById('info').textContent='Error: '+e.message});
+document.getElementById('b1').onclick=()=>{
+  if(!window.hive_keychain){log('Hive Keychain not found in this browser','bad');return}
+  document.getElementById('b1').disabled=true;
+  const ops=[["comment",{parent_author:orig.parent_author||"",parent_permlink:orig.parent_permlink,author:A,permlink:P,title:orig.title,body:nb,json_metadata:nm}]];
+  hive_keychain.requestBroadcast(A,ops,'Posting',r=>{
+    if(r&&r.success){log('Signed and sent ✔','ok');setTimeout(async()=>{const c=await rpc('condenser_api.get_content',[A,P]);
+      log(c.body===nb?'Checked on chain: the edit is live ✔':'Not visible yet, reload in a minute',c.body===nb?'ok':'bad')},6000)}
+    else{log('FAILED: '+(r&&(r.message||r.error)||'unknown'),'bad');document.getElementById('b1').disabled=false}})}
+</script></body></html>
