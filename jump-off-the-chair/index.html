@@ -96,7 +96,7 @@ This year could be epic</pre>
   <span>© Lasse Ehlers</span>
 </footer>
 <script src="/js/chords.js?v=3"></script>
-<script>(()=>{const a=document.getElementById("snip");const go=()=>{if(a.paused)a.play().catch(()=>{})};go();const once=()=>{go();["pointerdown","keydown","touchstart"].forEach(e=>removeEventListener(e,once))};["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,once,{once:true}))})()</script>
+<script>(()=>{const a=document.getElementById("snip");const go=()=>{if(a.paused)a.play().catch(()=>{})};go();const once=e=>{if(e.target===a)return;go();["pointerdown","keydown","touchstart"].forEach(e=>removeEventListener(e,once))};["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,once))})()</script>
 
 </body>
 </html>
