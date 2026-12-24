@@ -58,7 +58,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);f
 <div class="song" style="display:block">
   <div class="meta">2026 · 4:17 · original · English with Danish, Swedish and Portuguese · sneak peek</div>
   <p>In Denmark we jump off a chair at midnight, into the new year. This song is about leaving the old world behind and jumping into something new, fresh and free. Starts soft with Rhodes, goes through bossa nova and ends as a rock-punk anthem.</p>
-  <audio controls loop preload="none" src="/audio/jump-off-the-chair-snippet.mp3?v=1"></audio>
+  <audio id="snip" controls loop autoplay preload="auto" src="/audio/jump-off-the-chair-snippet.mp3?v=1"></audio>
   <p style="margin:.5rem 0 0;font-size:.85rem;opacity:.75">A short snippet. The full song comes around 28 December.</p>
 </div>
 <h2 class="sect">Lyrics &amp; chords</h2>
@@ -96,5 +96,7 @@ This year could be epic</pre>
   <span>© Lasse Ehlers</span>
 </footer>
 <script src="/js/chords.js?v=3"></script>
+<script>(()=>{const a=document.getElementById("snip");const go=()=>{if(a.paused)a.play().catch(()=>{})};go();const once=()=>{go();["pointerdown","keydown","touchstart"].forEach(e=>removeEventListener(e,once))};["pointerdown","keydown","touchstart"].forEach(e=>addEventListener(e,once,{once:true}))})()</script>
+
 </body>
 </html>
