@@ -232,6 +232,13 @@ players.forEach((a,i)=>{
   a.addEventListener("play",()=>{players.forEach(o=>{if(o!==a)o.pause()});setSession(i)});
   a.addEventListener("ended",()=>{leaveFullscreen(a);playAt(step(i,1))});
 });
+// Closing a season while one of its songs plays jumps straight to the next visible song.
+document.querySelectorAll("details.season").forEach(d=>d.addEventListener("toggle",()=>{
+  if(d.open)return;
+  const i=players.findIndex(a=>!a.paused&&d.contains(a));
+  if(i<0)return;
+  players[i].pause();leaveFullscreen(players[i]);playAt(step(i,1));
+}));
 function leaveFullscreen(v){
   if(v.tagName!=="VIDEO")return;
   if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
