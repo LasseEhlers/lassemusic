@@ -73,6 +73,13 @@ h1 span{color:var(--cream)}h1 b{color:var(--gold2);font-weight:800}
 audio{width:100%;filter:invert(1) hue-rotate(180deg) saturate(.6);border-radius:4px}
 .links a{color:var(--gold);font-size:.8rem;text-decoration:none;border-bottom:1px solid var(--gold-dim,#a8892a);margin-right:1rem}.links a:hover{color:var(--gold2)}
 .note{border-left:3px solid var(--gold);background:var(--panel2);padding:.9rem 1rem;margin:2.4rem 0;color:var(--dim);font-size:.88rem}.note b{color:var(--ink)}
+details.season{margin:0}
+details.season>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:2.2rem 0 .8rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}
+details.season>summary::-webkit-details-marker{display:none}
+details.season>summary .sect{margin:0;border:0;padding:0}
+details.season>summary .tog{flex:none;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:.35rem .9rem;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+details.season>summary:hover .tog,details.season[open]>summary .tog{background:var(--gold);color:#111}
+details.season .tog .c{display:none}details.season[open] .tog .o{display:none}details.season[open] .tog .c{display:inline}
 .sect{color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin:2.2rem 0 .8rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}
 .credit{color:var(--dim);font-size:.78rem;margin:.4rem 0 0}
 footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);font-size:.78rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:center}footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--gold)}
@@ -90,7 +97,7 @@ footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);f
 <p class="sub">Free World Music</p>
 <p class="lead">Original songs by Lasse Ehlers — written on the streets of Copenhagen. Listen to the full songs here, free. Building the voice of the free world, one song at a time.</p>
 
-<h2 class="sect">New Year 2027</h2>
+<details class="season"><summary><h2 class="sect">New Year 2027</h2><span class="tog"><span class="o">open · 1 song</span><span class="c">close</span></span></summary>
 <article class="song" id="jump-off-the-chair">
   <img src="img/jump-off-the-chair.jpg" alt="Jump Off the Chair cover">
   <div>
@@ -102,7 +109,9 @@ footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);f
   </div>
 </article>
 
-<h2 class="sect">Christmas 2026</h2>
+</details>
+
+<details class="season"><summary><h2 class="sect">Christmas 2026</h2><span class="tog"><span class="o">open · 5 songs + video</span><span class="c">close</span></span></summary>
 <article class="song" id="music-video">
   <video id="mvhome" class="mv" controls playsinline preload="none" poster="stadig-video/poster.jpg" src="stadig-video/stadig-ingen-jul-for-lasse.mp4?v=1" onplay="this.classList.add('on')"><track kind="subtitles" src="stadig-video/subtitles-en.vtt" srclang="en" label="English"><track kind="subtitles" src="stadig-video/subtitles-pt.vtt" srclang="pt" label="Português"></video>
   <div>
@@ -165,6 +174,8 @@ footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);f
   </div>
 </article>
 
+</details>
+
 <h2 class="sect">The first three songs</h2>
 <article class="song" id="billy-blue">
   <img src="img/billy-blue.jpg?v=2" alt="Billy Blue cover">
@@ -213,10 +224,13 @@ footer{border-top:1px solid var(--line);padding:1.5rem 1.2rem;color:var(--dim);f
 <script>
 // Continuous play: when a song ends the next starts, after the last it goes back to the first.
 // The music video is part of the list, so it hands over to the next song when it ends.
+// Songs inside a closed season (Christmas, New Year) are left out of the loop; open it and they join.
 const players=[...document.querySelectorAll("audio, video.mv")];
+const shown=a=>!a.closest("details:not([open])");
+function step(i,d){for(let k=1;k<=players.length;k++){const j=(i+d*k+players.length*k)%players.length;if(shown(players[j]))return j}return i}
 players.forEach((a,i)=>{
   a.addEventListener("play",()=>{players.forEach(o=>{if(o!==a)o.pause()});setSession(i)});
-  a.addEventListener("ended",()=>{leaveFullscreen(a);playAt((i+1)%players.length)});
+  a.addEventListener("ended",()=>{leaveFullscreen(a);playAt(step(i,1))});
 });
 function leaveFullscreen(v){
   if(v.tagName!=="VIDEO")return;
@@ -229,8 +243,8 @@ function setSession(i){
   const art=players[i].closest(".song");
   navigator.mediaSession.metadata=new MediaMetadata({title:art.querySelector("h2").textContent,artist:"Lasse Ehlers",album:"Lasse Music",
     artwork:[{src:new URL(art.querySelector("img")?.getAttribute("src")||players[i].getAttribute("poster"),location.href).href,sizes:"1200x1200",type:"image/jpeg"}]});
-  navigator.mediaSession.setActionHandler("nexttrack",()=>{players[i].pause();playAt((i+1)%players.length)});
-  navigator.mediaSession.setActionHandler("previoustrack",()=>{players[i].pause();playAt((i-1+players.length)%players.length)});
+  navigator.mediaSession.setActionHandler("nexttrack",()=>{players[i].pause();playAt(step(i,1))});
+  navigator.mediaSession.setActionHandler("previoustrack",()=>{players[i].pause();playAt(step(i,-1))});
 }
 // Tap a cover to see it large; tap anywhere or press Esc to close.
 const big=document.createElement("div");big.id="big";big.innerHTML="<img alt=''>";document.body.append(big);
@@ -244,6 +258,10 @@ document.querySelectorAll('.subs').forEach(box=>{const v=document.getElementById
   box.querySelectorAll('button').forEach(b=>{const on=b.dataset.l===lang;b.style.background=on?'#e0a830':'none';b.style.color=on?'#111':'#e0a830';b.setAttribute('aria-pressed',on)})};
  box.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.l));pick('off')});
 </script>
-<script>addEventListener("load",()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50)})</script>
+<script>
+// A #song link into a closed season opens that season first, then scrolls to the song.
+function goHash(){const t=location.hash&&document.getElementById(location.hash.slice(1));if(!t)return;const d=t.closest("details");if(d)d.open=true;setTimeout(()=>t.scrollIntoView(),50)}
+addEventListener("load",goHash);addEventListener("hashchange",goHash);
+</script>
 </body>
 </html>
